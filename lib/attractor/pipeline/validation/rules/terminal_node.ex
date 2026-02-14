@@ -15,7 +15,9 @@ defmodule Attractor.Pipeline.Validation.Rules.TerminalNode do
 
     if exit_nodes == [] do
       [
-        Diagnostic.error("terminal_node", "Pipeline must have at least one terminal node (shape=Msquare)",
+        Diagnostic.error(
+          "terminal_node",
+          "Pipeline must have at least one terminal node (shape=Msquare)",
           fix: "Add a node with shape=Msquare"
         )
       ]

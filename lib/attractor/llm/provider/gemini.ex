@@ -168,19 +168,23 @@ defmodule Attractor.LLM.Provider.Gemini do
     image = part.image
 
     if image[:data] do
-      [%{
-        "inlineData" => %{
-          "mimeType" => image[:media_type] || "image/png",
-          "data" => Base.encode64(image[:data])
+      [
+        %{
+          "inlineData" => %{
+            "mimeType" => image[:media_type] || "image/png",
+            "data" => Base.encode64(image[:data])
+          }
         }
-      }]
+      ]
     else
-      [%{
-        "fileData" => %{
-          "mimeType" => image[:media_type] || "image/jpeg",
-          "fileUri" => image[:url]
+      [
+        %{
+          "fileData" => %{
+            "mimeType" => image[:media_type] || "image/jpeg",
+            "fileUri" => image[:url]
+          }
         }
-      }]
+      ]
     end
   end
 
@@ -218,10 +222,23 @@ defmodule Attractor.LLM.Provider.Gemini do
 
   defp add_generation_config(body, request) do
     config = %{}
-    config = if request.temperature, do: Map.put(config, "temperature", request.temperature), else: config
+
+    config =
+      if request.temperature,
+        do: Map.put(config, "temperature", request.temperature),
+        else: config
+
     config = if request.top_p, do: Map.put(config, "topP", request.top_p), else: config
-    config = if request.max_tokens, do: Map.put(config, "maxOutputTokens", request.max_tokens), else: config
-    config = if request.stop_sequences, do: Map.put(config, "stopSequences", request.stop_sequences), else: config
+
+    config =
+      if request.max_tokens,
+        do: Map.put(config, "maxOutputTokens", request.max_tokens),
+        else: config
+
+    config =
+      if request.stop_sequences,
+        do: Map.put(config, "stopSequences", request.stop_sequences),
+        else: config
 
     config = add_response_format_to_config(config, request)
     config = add_thinking_config(config, request)
@@ -235,7 +252,9 @@ defmodule Attractor.LLM.Provider.Gemini do
     Map.put(config, "responseMimeType", "application/json")
   end
 
-  defp add_response_format_to_config(config, %{response_format: %{type: :json_schema, json_schema: schema}}) do
+  defp add_response_format_to_config(config, %{
+         response_format: %{type: :json_schema, json_schema: schema}
+       }) do
     config
     |> Map.put("responseMimeType", "application/json")
     |> Map.put("responseSchema", schema)
@@ -383,7 +402,9 @@ defmodule Attractor.LLM.Provider.Gemini do
   defp map_finish_reason("STOP", _parts), do: FinishReason.new(:stop, "STOP")
   defp map_finish_reason("MAX_TOKENS", _parts), do: FinishReason.new(:length, "MAX_TOKENS")
   defp map_finish_reason("SAFETY", _parts), do: FinishReason.new(:content_filter, "SAFETY")
-  defp map_finish_reason("RECITATION", _parts), do: FinishReason.new(:content_filter, "RECITATION")
+
+  defp map_finish_reason("RECITATION", _parts),
+    do: FinishReason.new(:content_filter, "RECITATION")
 
   defp map_finish_reason(_reason, parts) do
     # Gemini doesn't have a dedicated tool_calls finish reason.
@@ -424,7 +445,9 @@ defmodule Attractor.LLM.Provider.Gemini do
 
           part["functionCall"] ->
             fc = part["functionCall"]
-            id = "#{fc["name"]}:call_#{:crypto.strong_rand_bytes(8) |> Base.encode16(case: :lower)}"
+
+            id =
+              "#{fc["name"]}:call_#{:crypto.strong_rand_bytes(8) |> Base.encode16(case: :lower)}"
 
             args =
               case Jason.decode(Jason.encode!(fc["args"] || %{})) do

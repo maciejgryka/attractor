@@ -37,7 +37,11 @@ defmodule Attractor.LLM.Error.ClassifierTest do
     end
 
     test "429 -> RateLimitError (retryable)" do
-      error = Classifier.from_http(429, %{"error" => %{"message" => "rate limited"}}, "openai", retry_after: 2.0)
+      error =
+        Classifier.from_http(429, %{"error" => %{"message" => "rate limited"}}, "openai",
+          retry_after: 2.0
+        )
+
       assert %Error.RateLimitError{} = error
       assert error.retryable == true
       assert error.retry_after == 2.0
@@ -56,17 +60,35 @@ defmodule Attractor.LLM.Error.ClassifierTest do
     end
 
     test "400 with context length message -> ContextLengthError" do
-      error = Classifier.from_http(400, %{"error" => %{"message" => "context length exceeded"}}, "openai")
+      error =
+        Classifier.from_http(
+          400,
+          %{"error" => %{"message" => "context length exceeded"}},
+          "openai"
+        )
+
       assert %Error.ContextLengthError{} = error
     end
 
     test "400 with content filter message -> ContentFilterError" do
-      error = Classifier.from_http(400, %{"error" => %{"message" => "content filter triggered"}}, "openai")
+      error =
+        Classifier.from_http(
+          400,
+          %{"error" => %{"message" => "content filter triggered"}},
+          "openai"
+        )
+
       assert %Error.ContentFilterError{} = error
     end
 
     test "extracts error_code from body" do
-      error = Classifier.from_http(400, %{"error" => %{"message" => "bad", "type" => "invalid_request_error"}}, "openai")
+      error =
+        Classifier.from_http(
+          400,
+          %{"error" => %{"message" => "bad", "type" => "invalid_request_error"}},
+          "openai"
+        )
+
       assert error.error_code == "invalid_request_error"
     end
 

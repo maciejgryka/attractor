@@ -15,11 +15,13 @@ defmodule Attractor.LLM.Provider do
   Send a request and block until the model finishes. Returns the full response.
   Does NOT retry automatically.
   """
-  @callback complete(config :: map(), request :: Request.t()) :: {:ok, Response.t()} | {:error, Exception.t()}
+  @callback complete(config :: map(), request :: Request.t()) ::
+              {:ok, Response.t()} | {:error, Exception.t()}
 
   @doc """
   Send a request and return a lazy enumerable of StreamEvent structs.
   Uses Stream.resource/3 under the hood.
   """
-  @callback stream(config :: map(), request :: Request.t()) :: {:ok, Enumerable.t()} | {:error, Exception.t()}
+  @callback stream(config :: map(), request :: Request.t()) ::
+              {:ok, Enumerable.t()} | {:error, Exception.t()}
 end

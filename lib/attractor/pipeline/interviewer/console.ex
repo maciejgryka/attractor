@@ -19,12 +19,18 @@ defmodule Attractor.Pipeline.Interviewer.Console do
 
       :yes_no ->
         response = read_with_timeout("[Y/N]: ", question.timeout_seconds)
-        value = if String.downcase(String.trim(response || "")) in ["y", "yes"], do: :yes, else: :no
+
+        value =
+          if String.downcase(String.trim(response || "")) in ["y", "yes"], do: :yes, else: :no
+
         %Answer{value: value}
 
       :confirmation ->
         response = read_with_timeout("[Y/N]: ", question.timeout_seconds)
-        value = if String.downcase(String.trim(response || "")) in ["y", "yes"], do: :yes, else: :no
+
+        value =
+          if String.downcase(String.trim(response || "")) in ["y", "yes"], do: :yes, else: :no
+
         %Answer{value: value}
 
       :freeform ->
@@ -47,7 +53,9 @@ defmodule Attractor.Pipeline.Interviewer.Console do
     task = Task.async(fn -> IO.gets(prompt) |> to_string() |> String.trim() end)
 
     case Task.yield(task, round(timeout_seconds * 1000)) do
-      {:ok, result} -> result
+      {:ok, result} ->
+        result
+
       nil ->
         Task.shutdown(task, :brutal_kill)
         nil
@@ -70,7 +78,10 @@ defmodule Attractor.Pipeline.Interviewer.Console do
     else
       # Fallback to first option
       first = List.first(question.options)
-      if first, do: %Answer{value: first.key, selected_option: first}, else: %Answer{value: response}
+
+      if first,
+        do: %Answer{value: first.key, selected_option: first},
+        else: %Answer{value: response}
     end
   end
 end

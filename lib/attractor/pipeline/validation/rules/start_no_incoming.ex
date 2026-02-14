@@ -16,7 +16,9 @@ defmodule Attractor.Pipeline.Validation.Rules.StartNoIncoming do
 
         if incoming != [] do
           [
-            Diagnostic.error("start_no_incoming", "Start node '#{start_node.id}' has incoming edges",
+            Diagnostic.error(
+              "start_no_incoming",
+              "Start node '#{start_node.id}' has incoming edges",
               node_id: start_node.id,
               fix: "Remove edges pointing to the start node"
             )

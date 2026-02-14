@@ -5,7 +5,12 @@ defmodule Attractor.Agent.ExecutionEnv.Behaviour do
 
   @type dir_entry :: %{name: String.t(), is_dir: boolean(), size: non_neg_integer() | nil}
 
-  @callback read_file(env :: term(), path :: String.t(), offset :: non_neg_integer() | nil, limit :: non_neg_integer() | nil) ::
+  @callback read_file(
+              env :: term(),
+              path :: String.t(),
+              offset :: non_neg_integer() | nil,
+              limit :: non_neg_integer() | nil
+            ) ::
               {:ok, String.t()} | {:error, term()}
 
   @callback write_file(env :: term(), path :: String.t(), content :: String.t()) ::

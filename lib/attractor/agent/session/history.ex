@@ -98,10 +98,16 @@ defmodule Attractor.Agent.Session.History do
   end
 
   defp turn_char_count(%UserTurn{content: c}), do: String.length(c)
+
   defp turn_char_count(%AssistantTurn{content: c, reasoning: r}),
     do: String.length(c || "") + String.length(r || "")
+
   defp turn_char_count(%ToolResultsTurn{results: results}),
-    do: Enum.reduce(results, 0, fn r, acc -> acc + String.length(to_string(r[:content] || r["content"] || "")) end)
+    do:
+      Enum.reduce(results, 0, fn r, acc ->
+        acc + String.length(to_string(r[:content] || r["content"] || ""))
+      end)
+
   defp turn_char_count(%SystemTurn{content: c}), do: String.length(c)
   defp turn_char_count(%SteeringTurn{content: c}), do: String.length(c)
 end

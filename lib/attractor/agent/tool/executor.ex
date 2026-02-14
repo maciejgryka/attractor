@@ -15,7 +15,9 @@ defmodule Attractor.Agent.Tool.Executor do
         }
 
   @doc "Execute a list of tool calls, optionally in parallel."
-  @spec execute_all([map()], Registry.t(), term(), String.t(), map(), boolean()) :: [tool_result()]
+  @spec execute_all([map()], Registry.t(), term(), String.t(), map(), boolean()) :: [
+          tool_result()
+        ]
   def execute_all(tool_calls, registry, exec_env, session_id, config, parallel?) do
     if parallel? and length(tool_calls) > 1 do
       tool_calls

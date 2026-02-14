@@ -11,24 +11,28 @@ defmodule Attractor.Agent.Tool.Shared.ReadFile do
 
   @spec definition() :: Definition.t()
   def definition do
-    Definition.new("read_file", "Read a file from the filesystem. Returns line-numbered content.", %{
-      "type" => "object",
-      "properties" => %{
-        "file_path" => %{
-          "type" => "string",
-          "description" => "Absolute path to the file to read."
+    Definition.new(
+      "read_file",
+      "Read a file from the filesystem. Returns line-numbered content.",
+      %{
+        "type" => "object",
+        "properties" => %{
+          "file_path" => %{
+            "type" => "string",
+            "description" => "Absolute path to the file to read."
+          },
+          "offset" => %{
+            "type" => "integer",
+            "description" => "1-based line number to start reading from."
+          },
+          "limit" => %{
+            "type" => "integer",
+            "description" => "Maximum number of lines to read. Default: 2000."
+          }
         },
-        "offset" => %{
-          "type" => "integer",
-          "description" => "1-based line number to start reading from."
-        },
-        "limit" => %{
-          "type" => "integer",
-          "description" => "Maximum number of lines to read. Default: 2000."
-        }
-      },
-      "required" => ["file_path"]
-    })
+        "required" => ["file_path"]
+      }
+    )
   end
 
   @spec execute(map(), term()) :: {:ok, String.t()} | {:error, String.t()}

@@ -196,7 +196,11 @@ defmodule Attractor.LLM do
       nil ->
         case DefaultClient.get() do
           nil ->
-            {:error, %ConfigurationError{message: "No default LLM client available. Set API keys or call set_default_client/1."}}
+            {:error,
+             %ConfigurationError{
+               message:
+                 "No default LLM client available. Set API keys or call set_default_client/1."
+             }}
 
           client ->
             {:ok, client}
@@ -219,7 +223,8 @@ defmodule Attractor.LLM do
 
       cond do
         prompt && messages ->
-          {:error, %ConfigurationError{message: "Provide either `:prompt` or `:messages`, not both"}}
+          {:error,
+           %ConfigurationError{message: "Provide either `:prompt` or `:messages`, not both"}}
 
         true ->
           msgs = build_messages(system, prompt, messages)

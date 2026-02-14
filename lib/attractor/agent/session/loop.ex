@@ -29,12 +29,16 @@ defmodule Attractor.Agent.Session.Loop do
     else
       # 2. Check round limit
       cond do
-        config.max_tool_rounds_per_input > 0 and state.round_count >= config.max_tool_rounds_per_input ->
+        config.max_tool_rounds_per_input > 0 and
+            state.round_count >= config.max_tool_rounds_per_input ->
           EventEmitter.emit(:turn_limit, state.id, %{round: state.round_count})
           {:done, %{state | state: :idle}}
 
         config.max_turns > 0 and History.count_turns(state.history) >= config.max_turns ->
-          EventEmitter.emit(:turn_limit, state.id, %{total_turns: History.count_turns(state.history)})
+          EventEmitter.emit(:turn_limit, state.id, %{
+            total_turns: History.count_turns(state.history)
+          })
+
           {:done, %{state | state: :idle}}
 
         true ->
@@ -130,7 +134,9 @@ defmodule Attractor.Agent.Session.Loop do
       }
 
       parallel? = profile_mod.supports_parallel_tool_calls?(profile)
-      results = Executor.execute_all(tool_calls, registry, exec_env, state.id, config_map, parallel?)
+
+      results =
+        Executor.execute_all(tool_calls, registry, exec_env, state.id, config_map, parallel?)
 
       # Record tool results turn
       tool_results_turn = ToolResultsTurn.new(results)

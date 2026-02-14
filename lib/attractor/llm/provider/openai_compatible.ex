@@ -90,9 +90,14 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     body = %{"model" => request.model, "messages" => messages}
 
     body = if request.max_tokens, do: Map.put(body, "max_tokens", request.max_tokens), else: body
-    body = if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
+    body =
+      if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
     body = if request.top_p, do: Map.put(body, "top_p", request.top_p), else: body
-    body = if request.stop_sequences, do: Map.put(body, "stop", request.stop_sequences), else: body
+
+    body =
+      if request.stop_sequences, do: Map.put(body, "stop", request.stop_sequences), else: body
 
     body = add_tools(body, request)
     body = add_tool_choice(body, request)
@@ -114,20 +119,27 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
   end
 
   defp translate_message(%Message{role: :user} = msg) do
-    content = Enum.map(msg.content, fn part ->
-      case part.kind do
-        :text -> %{"type" => "text", "text" => part.text}
-        :image ->
-          url = if part.image[:data] do
-            media_type = part.image[:media_type] || "image/png"
-            "data:#{media_type};base64,#{Base.encode64(part.image[:data])}"
-          else
-            part.image[:url]
-          end
-          %{"type" => "image_url", "image_url" => %{"url" => url}}
-        _ -> %{"type" => "text", "text" => inspect(part)}
-      end
-    end)
+    content =
+      Enum.map(msg.content, fn part ->
+        case part.kind do
+          :text ->
+            %{"type" => "text", "text" => part.text}
+
+          :image ->
+            url =
+              if part.image[:data] do
+                media_type = part.image[:media_type] || "image/png"
+                "data:#{media_type};base64,#{Base.encode64(part.image[:data])}"
+              else
+                part.image[:url]
+              end
+
+            %{"type" => "image_url", "image_url" => %{"url" => url}}
+
+          _ ->
+            %{"type" => "text", "text" => inspect(part)}
+        end
+      end)
 
     %{"role" => "user", "content" => content}
   end
@@ -141,11 +153,18 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     message = if text != "", do: Map.put(message, "content", text), else: message
 
     if tool_calls != [] do
-      tcs = Enum.map(tool_calls, fn part ->
-        tc = part.tool_call
-        args = if is_map(tc.arguments), do: Jason.encode!(tc.arguments), else: tc.arguments
-        %{"id" => tc.id, "type" => "function", "function" => %{"name" => tc.name, "arguments" => args}}
-      end)
+      tcs =
+        Enum.map(tool_calls, fn part ->
+          tc = part.tool_call
+          args = if is_map(tc.arguments), do: Jason.encode!(tc.arguments), else: tc.arguments
+
+          %{
+            "id" => tc.id,
+            "type" => "function",
+            "function" => %{"name" => tc.name, "arguments" => args}
+          }
+        end)
+
       Map.put(message, "tool_calls", tcs)
     else
       message
@@ -154,46 +173,67 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
 
   defp translate_message(%Message{role: :tool} = msg) do
     [part | _] = msg.content
-    content = if part.kind == :tool_result do
-      case part.tool_result.content do
-        c when is_binary(c) -> c
-        c -> Jason.encode!(c)
+
+    content =
+      if part.kind == :tool_result do
+        case part.tool_result.content do
+          c when is_binary(c) -> c
+          c -> Jason.encode!(c)
+        end
+      else
+        Message.text(msg)
       end
-    else
-      Message.text(msg)
-    end
 
     %{"role" => "tool", "tool_call_id" => msg.tool_call_id || "", "content" => content}
   end
 
   defp add_tools(body, %{tools: nil}), do: body
   defp add_tools(body, %{tools: []}), do: body
+
   defp add_tools(body, %{tools: tools}) do
-    translated = Enum.map(tools, fn tool ->
-      %{"type" => "function", "function" => %{
-        "name" => tool.name,
-        "description" => tool.description,
-        "parameters" => tool.parameters
-      }}
-    end)
+    translated =
+      Enum.map(tools, fn tool ->
+        %{
+          "type" => "function",
+          "function" => %{
+            "name" => tool.name,
+            "description" => tool.description,
+            "parameters" => tool.parameters
+          }
+        }
+      end)
+
     Map.put(body, "tools", translated)
   end
 
   defp add_tool_choice(body, %{tool_choice: nil}), do: body
-  defp add_tool_choice(body, %{tool_choice: %{mode: :auto}}), do: Map.put(body, "tool_choice", "auto")
-  defp add_tool_choice(body, %{tool_choice: %{mode: :none}}), do: Map.put(body, "tool_choice", "none")
-  defp add_tool_choice(body, %{tool_choice: %{mode: :required}}), do: Map.put(body, "tool_choice", "required")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :auto}}),
+    do: Map.put(body, "tool_choice", "auto")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :none}}),
+    do: Map.put(body, "tool_choice", "none")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :required}}),
+    do: Map.put(body, "tool_choice", "required")
+
   defp add_tool_choice(body, %{tool_choice: %{mode: :named, tool_name: name}}) do
     Map.put(body, "tool_choice", %{"type" => "function", "function" => %{"name" => name}})
   end
 
   defp add_response_format(body, %{response_format: nil}), do: body
+
   defp add_response_format(body, %{response_format: %{type: :json}}) do
     Map.put(body, "response_format", %{"type" => "json_object"})
   end
+
   defp add_response_format(body, %{response_format: %{type: :json_schema, json_schema: schema}}) do
-    Map.put(body, "response_format", %{"type" => "json_schema", "json_schema" => %{"name" => "response", "schema" => schema}})
+    Map.put(body, "response_format", %{
+      "type" => "json_schema",
+      "json_schema" => %{"name" => "response", "schema" => schema}
+    })
   end
+
   defp add_response_format(body, _), do: body
 
   # --- Response Parsing ---
@@ -224,10 +264,12 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     tool_call_parts =
       (msg["tool_calls"] || [])
       |> Enum.map(fn tc ->
-        args = case Jason.decode(tc["function"]["arguments"] || "{}") do
-          {:ok, parsed} -> parsed
-          {:error, _} -> %{}
-        end
+        args =
+          case Jason.decode(tc["function"]["arguments"] || "{}") do
+            {:ok, parsed} -> parsed
+            {:error, _} -> %{}
+          end
+
         ContentPart.tool_call(tc["id"], tc["function"]["name"], args)
       end)
 
@@ -235,9 +277,11 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
   end
 
   defp parse_usage(nil), do: %Usage{}
+
   defp parse_usage(usage) do
     input = usage["prompt_tokens"] || 0
     output = usage["completion_tokens"] || 0
+
     %Usage{
       input_tokens: input,
       output_tokens: output,
@@ -249,7 +293,10 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
   defp map_finish_reason("stop", _), do: FinishReason.new(:stop, "stop")
   defp map_finish_reason("length", _), do: FinishReason.new(:length, "length")
   defp map_finish_reason("tool_calls", _), do: FinishReason.new(:tool_calls, "tool_calls")
-  defp map_finish_reason("content_filter", _), do: FinishReason.new(:content_filter, "content_filter")
+
+  defp map_finish_reason("content_filter", _),
+    do: FinishReason.new(:content_filter, "content_filter")
+
   defp map_finish_reason(nil, parts) do
     if Enum.any?(parts, &(&1.kind == :tool_call)) do
       FinishReason.new(:tool_calls, nil)
@@ -257,6 +304,7 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
       FinishReason.new(:stop, nil)
     end
   end
+
   defp map_finish_reason(other, _), do: FinishReason.new(:other, other)
 
   # --- Streaming Translation ---
@@ -288,10 +336,12 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     events =
       Enum.reduce(delta["tool_calls"] || [], events, fn tc, acc ->
         if tc["function"]["name"] do
-          args = case Jason.decode(tc["function"]["arguments"] || "{}") do
-            {:ok, parsed} -> parsed
-            {:error, _} -> %{}
-          end
+          args =
+            case Jason.decode(tc["function"]["arguments"] || "{}") do
+              {:ok, parsed} -> parsed
+              {:error, _} -> %{}
+            end
+
           call = %{id: tc["id"], name: tc["function"]["name"], arguments: args}
           acc ++ [%StreamEvent{type: :tool_call_start, tool_call: call}]
         else
@@ -305,7 +355,15 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     events =
       if choice["finish_reason"] do
         usage = if json["usage"], do: parse_usage(json["usage"]), else: nil
-        events ++ [%StreamEvent{type: :finish, finish_reason: map_finish_reason(choice["finish_reason"], []), usage: usage}]
+
+        events ++
+          [
+            %StreamEvent{
+              type: :finish,
+              finish_reason: map_finish_reason(choice["finish_reason"], []),
+              usage: usage
+            }
+          ]
       else
         events
       end

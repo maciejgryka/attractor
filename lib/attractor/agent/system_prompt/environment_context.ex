@@ -30,9 +30,13 @@ defmodule Attractor.Agent.SystemPrompt.EnvironmentContext do
   defp gather_git_info(%Local{} = env) do
     cwd = Local.working_directory(env)
 
-    case System.cmd("git", ["rev-parse", "--is-inside-work-tree"], cd: cwd, stderr_to_stdout: true) do
+    case System.cmd("git", ["rev-parse", "--is-inside-work-tree"],
+           cd: cwd,
+           stderr_to_stdout: true
+         ) do
       {"true\n", 0} ->
-        {branch, 0} = System.cmd("git", ["branch", "--show-current"], cd: cwd, stderr_to_stdout: true)
+        {branch, 0} =
+          System.cmd("git", ["branch", "--show-current"], cd: cwd, stderr_to_stdout: true)
 
         {status_out, _} =
           System.cmd("git", ["status", "--porcelain", "--short"], cd: cwd, stderr_to_stdout: true)

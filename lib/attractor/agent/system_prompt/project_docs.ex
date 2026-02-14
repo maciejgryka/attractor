@@ -52,8 +52,7 @@ defmodule Attractor.Agent.SystemPrompt.ProjectDocs do
           available = max(budget - byte_size(header) - 50, 0)
           truncated = String.slice(content, 0, available)
 
-          {acc <> header <> truncated <> "\n[Project instructions truncated at 32KB]",
-           0}
+          {acc <> header <> truncated <> "\n[Project instructions truncated at 32KB]", 0}
         end
       end)
 

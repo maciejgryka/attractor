@@ -22,7 +22,8 @@ defmodule Attractor.LLM.ToolExecutor do
   @doc """
   Execute the tool loop: call the model, execute tools, repeat until done.
   """
-  @spec run(pid(), Request.t(), [Tool.t()], keyword()) :: {:ok, GenerateResult.t()} | {:error, Exception.t()}
+  @spec run(pid(), Request.t(), [Tool.t()], keyword()) ::
+          {:ok, GenerateResult.t()} | {:error, Exception.t()}
   def run(client, %Request{} = request, tools, opts \\ []) do
     max_rounds = Keyword.get(opts, :max_tool_rounds, 1)
     stop_when = Keyword.get(opts, :stop_when)
@@ -74,7 +75,17 @@ defmodule Attractor.LLM.ToolExecutor do
             # Continue conversation with tool results
             new_messages = append_tool_results(request.messages, response, tool_results)
             new_request = %{request | messages: new_messages}
-            do_loop(client, new_request, tool_map, max_rounds, stop_when, retry_policy, steps, round_num + 1)
+
+            do_loop(
+              client,
+              new_request,
+              tool_map,
+              max_rounds,
+              stop_when,
+              retry_policy,
+              steps,
+              round_num + 1
+            )
         end
     end
   end
@@ -94,7 +105,9 @@ defmodule Attractor.LLM.ToolExecutor do
       ordered: true
     )
     |> Enum.map(fn
-      {:ok, result} -> result
+      {:ok, result} ->
+        result
+
       {:exit, _reason} ->
         %ToolResult{
           tool_call_id: "unknown",

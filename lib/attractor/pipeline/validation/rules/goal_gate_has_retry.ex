@@ -19,7 +19,8 @@ defmodule Attractor.Pipeline.Validation.Rules.GoalGateHasRetry do
 
         if !has_node_retry && !has_graph_retry do
           [
-            Diagnostic.warning("goal_gate_has_retry",
+            Diagnostic.warning(
+              "goal_gate_has_retry",
               "Node '#{node.id}' has goal_gate=true but no retry_target",
               node_id: node.id,
               fix: "Add retry_target attribute to the node or graph"

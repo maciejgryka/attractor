@@ -2,7 +2,7 @@ defmodule Attractor.Agent.SessionTest do
   use ExUnit.Case, async: true
 
   alias Attractor.Agent.Session
-  alias Attractor.Agent.Session.{Config, State}
+  alias Attractor.Agent.Session.Config
   alias Attractor.Agent.Profile.Anthropic
   alias Attractor.Agent.ExecutionEnv.Local
   alias Attractor.Agent.EventEmitter
@@ -140,8 +140,7 @@ defmodule Attractor.Agent.SessionTest do
 
     # Always return tool calls (infinite loop without limit)
     complete_fn = fn _request ->
-      {:ok,
-       make_tool_call_response("shell", %{"command" => "echo hello"})}
+      {:ok, make_tool_call_response("shell", %{"command" => "echo hello"})}
     end
 
     config = Config.new(max_tool_rounds_per_input: 2)

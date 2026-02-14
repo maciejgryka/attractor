@@ -58,7 +58,8 @@ defmodule Attractor.Pipeline do
   def run(dot_source, config_or_opts) when is_binary(dot_source) do
     config = to_config(config_or_opts)
 
-    with {:ok, graph, diagnostics} <- prepare(dot_source, transforms: config.transforms, extra_rules: config.extra_rules) do
+    with {:ok, graph, diagnostics} <-
+           prepare(dot_source, transforms: config.transforms, extra_rules: config.extra_rules) do
       if Validator.has_errors?(diagnostics) do
         {:error, {:validation_errors, diagnostics}}
       else
@@ -79,7 +80,8 @@ defmodule Attractor.Pipeline do
   def run_async(dot_source, config_or_opts) when is_binary(dot_source) do
     config = to_config(config_or_opts)
 
-    with {:ok, graph, diagnostics} <- prepare(dot_source, transforms: config.transforms, extra_rules: config.extra_rules) do
+    with {:ok, graph, diagnostics} <-
+           prepare(dot_source, transforms: config.transforms, extra_rules: config.extra_rules) do
       if Validator.has_errors?(diagnostics) do
         {:error, {:validation_errors, diagnostics}}
       else

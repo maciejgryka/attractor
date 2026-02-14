@@ -22,7 +22,8 @@ defmodule Attractor.LLM.RetryPolicy do
   @doc "Calculate the delay for a given attempt number (0-indexed)."
   @spec delay_for_attempt(t(), non_neg_integer()) :: float()
   def delay_for_attempt(%__MODULE__{} = policy, attempt) do
-    delay = min(policy.base_delay * :math.pow(policy.backoff_multiplier, attempt), policy.max_delay)
+    delay =
+      min(policy.base_delay * :math.pow(policy.backoff_multiplier, attempt), policy.max_delay)
 
     if policy.jitter do
       delay * (0.5 + :rand.uniform())

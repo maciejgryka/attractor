@@ -9,7 +9,12 @@ defmodule Attractor.Agent.Turn do
     SteeringTurn
   }
 
-  @type t :: UserTurn.t() | AssistantTurn.t() | ToolResultsTurn.t() | SystemTurn.t() | SteeringTurn.t()
+  @type t ::
+          UserTurn.t()
+          | AssistantTurn.t()
+          | ToolResultsTurn.t()
+          | SystemTurn.t()
+          | SteeringTurn.t()
 
   @doc "Returns the turn type as an atom."
   @spec type(t()) :: :user | :assistant | :tool_results | :system | :steering

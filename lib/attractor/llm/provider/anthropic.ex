@@ -126,9 +126,16 @@ defmodule Attractor.LLM.Provider.Anthropic do
     }
 
     body = if system_blocks != [], do: Map.put(body, "system", system_blocks), else: body
-    body = if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
+    body =
+      if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
     body = if request.top_p, do: Map.put(body, "top_p", request.top_p), else: body
-    body = if request.stop_sequences, do: Map.put(body, "stop_sequences", request.stop_sequences), else: body
+
+    body =
+      if request.stop_sequences,
+        do: Map.put(body, "stop_sequences", request.stop_sequences),
+        else: body
 
     body = add_tools(body, request)
     body = add_tool_choice(body, request)
@@ -257,15 +264,17 @@ defmodule Attractor.LLM.Provider.Anthropic do
 
           :document ->
             doc = part.document
-            source = if doc[:data] do
-              %{
-                "type" => "base64",
-                "media_type" => doc[:media_type] || "application/pdf",
-                "data" => Base.encode64(doc[:data])
-              }
-            else
-              %{"type" => "url", "url" => doc[:url]}
-            end
+
+            source =
+              if doc[:data] do
+                %{
+                  "type" => "base64",
+                  "media_type" => doc[:media_type] || "application/pdf",
+                  "data" => Base.encode64(doc[:data])
+                }
+              else
+                %{"type" => "url", "url" => doc[:url]}
+              end
 
             %{"type" => "document", "source" => source}
 
@@ -451,7 +460,9 @@ defmodule Attractor.LLM.Provider.Anthropic do
   defp parse_rate_limit(headers) do
     get = fn name ->
       case get_header_value(headers, name) do
-        nil -> nil
+        nil ->
+          nil
+
         val ->
           case Integer.parse(val) do
             {n, _} -> n

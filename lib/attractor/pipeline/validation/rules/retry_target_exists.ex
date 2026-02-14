@@ -16,7 +16,8 @@ defmodule Attractor.Pipeline.Validation.Rules.RetryTargetExists do
       errors =
         if node.retry_target != "" && !MapSet.member?(node_ids, node.retry_target) do
           [
-            Diagnostic.warning("retry_target_exists",
+            Diagnostic.warning(
+              "retry_target_exists",
               "Node '#{node.id}' retry_target '#{node.retry_target}' does not exist",
               node_id: node.id
             )
@@ -28,7 +29,8 @@ defmodule Attractor.Pipeline.Validation.Rules.RetryTargetExists do
 
       if node.fallback_retry_target != "" && !MapSet.member?(node_ids, node.fallback_retry_target) do
         [
-          Diagnostic.warning("retry_target_exists",
+          Diagnostic.warning(
+            "retry_target_exists",
             "Node '#{node.id}' fallback_retry_target '#{node.fallback_retry_target}' does not exist",
             node_id: node.id
           )

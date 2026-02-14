@@ -23,7 +23,8 @@ defmodule Attractor.Pipeline.Handler.FanInHandler do
             "parallel.fan_in.best_outcome" => Map.get(best, "status", "")
           }
 
-          if Map.get(best, "status") == "fail" and length(results) == Enum.count(results, &(Map.get(&1, "status") == "fail")) do
+          if Map.get(best, "status") == "fail" and
+               length(results) == Enum.count(results, &(Map.get(&1, "status") == "fail")) do
             {Outcome.fail("All candidates failed", context_updates: context_updates), context}
           else
             {Outcome.success(

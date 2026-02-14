@@ -67,7 +67,9 @@ defmodule Attractor.Agent.Tool.Subagent.Wait do
 
         turns = length(history)
         success = state.state != :closed
-        {:ok, "Agent #{if success, do: "completed", else: "closed"} (#{turns} turns).\n\n#{output}"}
+
+        {:ok,
+         "Agent #{if success, do: "completed", else: "closed"} (#{turns} turns).\n\n#{output}"}
       else
         Process.sleep(500)
         do_wait(pid, start, timeout)

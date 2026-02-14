@@ -16,7 +16,9 @@ defmodule Attractor.Pipeline.Validation.Rules.StartNode do
     case length(start_nodes) do
       0 ->
         [
-          Diagnostic.error("start_node", "Pipeline must have exactly one start node (shape=Mdiamond)",
+          Diagnostic.error(
+            "start_node",
+            "Pipeline must have exactly one start node (shape=Mdiamond)",
             fix: "Add a node with shape=Mdiamond"
           )
         ]

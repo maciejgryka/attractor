@@ -18,7 +18,11 @@ defmodule Attractor.Agent.Profile.Behaviour do
   @callback id(profile :: term()) :: String.t()
   @callback model(profile :: term()) :: String.t()
   @callback tool_registry(profile :: term()) :: Registry.t()
-  @callback build_system_prompt(profile :: term(), environment :: map(), project_docs :: String.t()) :: String.t()
+  @callback build_system_prompt(
+              profile :: term(),
+              environment :: map(),
+              project_docs :: String.t()
+            ) :: String.t()
   @callback tools(profile :: term()) :: [Definition.t()]
   @callback provider_options(profile :: term()) :: map() | nil
   @callback supports_reasoning?(profile :: term()) :: boolean()

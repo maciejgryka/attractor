@@ -79,7 +79,13 @@ defmodule Attractor.Agent.Tool.Shared.EditFile do
               replace_first(content, old_string, new_string)
             end
 
-          write_and_confirm(env, file_path, new_content, min(occurrences, if(replace_all, do: occurrences, else: 1)), false)
+          write_and_confirm(
+            env,
+            file_path,
+            new_content,
+            min(occurrences, if(replace_all, do: occurrences, else: 1)),
+            false
+          )
       end
     end
   end

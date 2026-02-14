@@ -37,7 +37,9 @@ defmodule Attractor.Agent.Tool.Truncation do
   @doc "Full truncation pipeline: character-based first, then line-based."
   @spec truncate(String.t(), String.t(), map(), map()) :: String.t()
   def truncate(output, tool_name, char_overrides \\ %{}, line_overrides \\ %{}) do
-    max_chars = Map.get(char_overrides, tool_name, Map.get(@default_char_limits, tool_name, 50_000))
+    max_chars =
+      Map.get(char_overrides, tool_name, Map.get(@default_char_limits, tool_name, 50_000))
+
     mode = Map.get(@default_truncation_modes, tool_name, :head_tail)
 
     # Step 1: Character-based truncation

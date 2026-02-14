@@ -44,7 +44,8 @@ defmodule Attractor.Agent.Tool.TruncationTest do
   describe "truncate/4 (full pipeline)" do
     test "character truncation runs first, then line truncation" do
       # Create output with many long lines
-      output = Enum.map_join(1..1000, "\n", fn i -> "line #{i}: #{String.duplicate("x", 100)}" end)
+      output =
+        Enum.map_join(1..1000, "\n", fn i -> "line #{i}: #{String.duplicate("x", 100)}" end)
 
       result = Truncation.truncate(output, "shell")
 

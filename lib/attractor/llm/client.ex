@@ -109,7 +109,9 @@ defmodule Attractor.LLM.Client do
   def handle_call({:resolve, provider_name}, _from, state) do
     case Map.get(state.providers, provider_name) do
       nil ->
-        {:reply, {:error, %ConfigurationError{message: "Provider '#{provider_name}' not registered"}}, state}
+        {:reply,
+         {:error, %ConfigurationError{message: "Provider '#{provider_name}' not registered"}},
+         state}
 
       {mod, config} ->
         {:reply, {:ok, mod, config, state.middleware}, state}

@@ -44,7 +44,8 @@ defmodule Attractor.Agent.Tool.Subagent.SpawnAgent do
     task = args["task"] || args[:task]
     max_turns = args["max_turns"] || args[:max_turns] || 0
 
-    max_depth = 1  # default max_subagent_depth
+    # default max_subagent_depth
+    max_depth = 1
 
     if current_depth >= max_depth do
       {:error, "Cannot spawn subagent: maximum nesting depth (#{max_depth}) reached."}

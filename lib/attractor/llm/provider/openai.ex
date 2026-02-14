@@ -85,8 +85,16 @@ defmodule Attractor.LLM.Provider.OpenAI do
       "content-type" => "application/json"
     }
 
-    headers = if config[:org_id], do: Map.put(headers, "openai-organization", config[:org_id]), else: headers
-    headers = if config[:project_id], do: Map.put(headers, "openai-project", config[:project_id]), else: headers
+    headers =
+      if config[:org_id],
+        do: Map.put(headers, "openai-organization", config[:org_id]),
+        else: headers
+
+    headers =
+      if config[:project_id],
+        do: Map.put(headers, "openai-project", config[:project_id]),
+        else: headers
+
     Map.merge(headers, config[:default_headers] || %{})
   end
 
@@ -99,8 +107,15 @@ defmodule Attractor.LLM.Provider.OpenAI do
     }
 
     body = if instructions != "", do: Map.put(body, "instructions", instructions), else: body
-    body = if request.max_tokens, do: Map.put(body, "max_output_tokens", request.max_tokens), else: body
-    body = if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
+    body =
+      if request.max_tokens,
+        do: Map.put(body, "max_output_tokens", request.max_tokens),
+        else: body
+
+    body =
+      if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
+
     body = if request.top_p, do: Map.put(body, "top_p", request.top_p), else: body
 
     body =
@@ -203,7 +218,11 @@ defmodule Attractor.LLM.Provider.OpenAI do
           }
 
         _ ->
-          %{"type" => "function_call_output", "call_id" => msg.tool_call_id || "", "output" => part.text || ""}
+          %{
+            "type" => "function_call_output",
+            "call_id" => msg.tool_call_id || "",
+            "output" => part.text || ""
+          }
       end
     end)
   end
@@ -259,9 +278,15 @@ defmodule Attractor.LLM.Provider.OpenAI do
   end
 
   defp add_tool_choice(body, %{tool_choice: nil}), do: body
-  defp add_tool_choice(body, %{tool_choice: %{mode: :auto}}), do: Map.put(body, "tool_choice", "auto")
-  defp add_tool_choice(body, %{tool_choice: %{mode: :none}}), do: Map.put(body, "tool_choice", "none")
-  defp add_tool_choice(body, %{tool_choice: %{mode: :required}}), do: Map.put(body, "tool_choice", "required")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :auto}}),
+    do: Map.put(body, "tool_choice", "auto")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :none}}),
+    do: Map.put(body, "tool_choice", "none")
+
+  defp add_tool_choice(body, %{tool_choice: %{mode: :required}}),
+    do: Map.put(body, "tool_choice", "required")
 
   defp add_tool_choice(body, %{tool_choice: %{mode: :named, tool_name: name}}) do
     Map.put(body, "tool_choice", %{"type" => "function", "function" => %{"name" => name}})
@@ -269,7 +294,9 @@ defmodule Attractor.LLM.Provider.OpenAI do
 
   defp add_response_format(body, %{response_format: nil}), do: body
 
-  defp add_response_format(body, %{response_format: %{type: :json_schema, json_schema: schema, strict: strict}}) do
+  defp add_response_format(body, %{
+         response_format: %{type: :json_schema, json_schema: schema, strict: strict}
+       }) do
     Map.put(body, "text", %{
       "format" => %{
         "type" => "json_schema",
@@ -378,14 +405,19 @@ defmodule Attractor.LLM.Provider.OpenAI do
   defp map_finish_reason("stop"), do: FinishReason.new(:stop, "stop")
   defp map_finish_reason("length"), do: FinishReason.new(:length, "length")
   defp map_finish_reason("tool_calls"), do: FinishReason.new(:tool_calls, "tool_calls")
-  defp map_finish_reason("content_filter"), do: FinishReason.new(:content_filter, "content_filter")
+
+  defp map_finish_reason("content_filter"),
+    do: FinishReason.new(:content_filter, "content_filter")
+
   defp map_finish_reason("incomplete"), do: FinishReason.new(:length, "incomplete")
   defp map_finish_reason(other), do: FinishReason.new(:other, other)
 
   defp parse_rate_limit(headers) do
     get = fn name ->
       case get_header_value(headers, name) do
-        nil -> nil
+        nil ->
+          nil
+
         val ->
           case Integer.parse(val) do
             {n, _} -> n
@@ -423,7 +455,9 @@ defmodule Attractor.LLM.Provider.OpenAI do
 
   defp translate_sse_event({event_type, data}) do
     case Jason.decode(data) do
-      {:ok, json} -> translate_openai_event(event_type, json)
+      {:ok, json} ->
+        translate_openai_event(event_type, json)
+
       {:error, _} ->
         if data == "[DONE]" do
           []

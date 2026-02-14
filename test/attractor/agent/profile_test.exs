@@ -80,13 +80,14 @@ defmodule Attractor.Agent.ProfileTest do
 
   describe "custom tools" do
     test "can register custom tools on a profile" do
-      custom = Attractor.Agent.Tool.RegisteredTool.new(
-        Attractor.Agent.Tool.Definition.new("custom_tool", "Custom", %{
-          "type" => "object",
-          "properties" => %{}
-        }),
-        fn _args, _env -> {:ok, "custom result"} end
-      )
+      custom =
+        Attractor.Agent.Tool.RegisteredTool.new(
+          Attractor.Agent.Tool.Definition.new("custom_tool", "Custom", %{
+            "type" => "object",
+            "properties" => %{}
+          }),
+          fn _args, _env -> {:ok, "custom result"} end
+        )
 
       profile = Anthropic.new(custom_tools: [custom])
       names = Anthropic.tool_registry(profile) |> Attractor.Agent.Tool.Registry.names()
@@ -94,13 +95,14 @@ defmodule Attractor.Agent.ProfileTest do
     end
 
     test "custom tool overrides profile default" do
-      custom = Attractor.Agent.Tool.RegisteredTool.new(
-        Attractor.Agent.Tool.Definition.new("read_file", "Custom read", %{
-          "type" => "object",
-          "properties" => %{}
-        }),
-        fn _args, _env -> {:ok, "custom"} end
-      )
+      custom =
+        Attractor.Agent.Tool.RegisteredTool.new(
+          Attractor.Agent.Tool.Definition.new("read_file", "Custom read", %{
+            "type" => "object",
+            "properties" => %{}
+          }),
+          fn _args, _env -> {:ok, "custom"} end
+        )
 
       profile = Anthropic.new(custom_tools: [custom])
       reg = Anthropic.tool_registry(profile)

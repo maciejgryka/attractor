@@ -17,7 +17,8 @@ defmodule Attractor.Pipeline.Validation.Rules.ConditionSyntax do
 
           {:error, msg} ->
             [
-              Diagnostic.error("condition_syntax",
+              Diagnostic.error(
+                "condition_syntax",
                 "Invalid condition on edge #{edge.from} -> #{edge.to}: #{msg}",
                 edge: {edge.from, edge.to}
               )

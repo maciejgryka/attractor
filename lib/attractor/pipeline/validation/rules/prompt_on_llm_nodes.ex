@@ -17,7 +17,8 @@ defmodule Attractor.Pipeline.Validation.Rules.PromptOnLlmNodes do
       if handler == Attractor.Pipeline.Handler.CodergenHandler do
         if node.prompt == "" && node.label == node.id do
           [
-            Diagnostic.warning("prompt_on_llm_nodes",
+            Diagnostic.warning(
+              "prompt_on_llm_nodes",
               "LLM node '#{node.id}' has no prompt or descriptive label",
               node_id: node.id,
               fix: "Add a prompt attribute to the node"

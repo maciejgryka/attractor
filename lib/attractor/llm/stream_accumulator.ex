@@ -78,7 +78,10 @@ defmodule Attractor.LLM.StreamAccumulator do
 
         tool_calls =
           Map.update(acc.tool_calls, id, tc, fn existing ->
-            raw = Map.get(existing, :raw_arguments, "") <> (tc[:raw_arguments] || tc["raw_arguments"] || "")
+            raw =
+              Map.get(existing, :raw_arguments, "") <>
+                (tc[:raw_arguments] || tc["raw_arguments"] || "")
+
             Map.put(existing, :raw_arguments, raw)
           end)
 

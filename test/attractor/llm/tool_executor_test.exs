@@ -22,8 +22,12 @@ defmodule Attractor.LLM.ToolExecutorTest do
       results = ToolExecutor.execute_all_tools(tool_map, tool_calls)
 
       assert length(results) == 2
-      assert %ToolResult{tool_call_id: "call_1", content: "72F in SF", is_error: false} = Enum.at(results, 0)
-      assert %ToolResult{tool_call_id: "call_2", content: "72F in NYC", is_error: false} = Enum.at(results, 1)
+
+      assert %ToolResult{tool_call_id: "call_1", content: "72F in SF", is_error: false} =
+               Enum.at(results, 0)
+
+      assert %ToolResult{tool_call_id: "call_2", content: "72F in NYC", is_error: false} =
+               Enum.at(results, 1)
     end
 
     test "handles unknown tools gracefully" do

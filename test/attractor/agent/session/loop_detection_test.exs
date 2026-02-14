@@ -4,7 +4,7 @@ defmodule Attractor.Agent.Session.LoopDetectionTest do
   alias Attractor.Agent.Session.LoopDetection
   alias Attractor.Agent.Turn.AssistantTurn
 
-  defp make_tool_call(name, args \\ %{}) do
+  defp make_tool_call(name, args) do
     %{id: "tc_#{:rand.uniform(1000)}", name: name, arguments: args}
   end
 

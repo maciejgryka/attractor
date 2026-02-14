@@ -77,10 +77,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      plan_stmt = Enum.find(ast.statements, fn
-        %AST.NodeStmt{id: "plan"} -> true
-        _ -> false
-      end)
+      plan_stmt =
+        Enum.find(ast.statements, fn
+          %AST.NodeStmt{id: "plan"} -> true
+          _ -> false
+        end)
 
       assert plan_stmt.attrs["prompt"] == "Plan the implementation"
       assert plan_stmt.attrs["timeout"] == "900s"
@@ -99,10 +100,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      edge_stmts = Enum.filter(ast.statements, fn
-        %AST.EdgeStmt{} -> true
-        _ -> false
-      end)
+      edge_stmts =
+        Enum.filter(ast.statements, fn
+          %AST.EdgeStmt{} -> true
+          _ -> false
+        end)
 
       assert length(edge_stmts) == 1
       edge = hd(edge_stmts)
@@ -137,10 +139,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      node_defaults = Enum.find(ast.statements, fn
-        %AST.NodeDefaults{} -> true
-        _ -> false
-      end)
+      node_defaults =
+        Enum.find(ast.statements, fn
+          %AST.NodeDefaults{} -> true
+          _ -> false
+        end)
 
       assert node_defaults.attrs["shape"] == "box"
     end
@@ -176,10 +179,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      decl = Enum.find(ast.statements, fn
-        %AST.GraphAttrDecl{key: "rankdir"} -> true
-        _ -> false
-      end)
+      decl =
+        Enum.find(ast.statements, fn
+          %AST.GraphAttrDecl{key: "rankdir"} -> true
+          _ -> false
+        end)
 
       assert decl.value == "LR"
     end
@@ -196,10 +200,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      impl_stmt = Enum.find(ast.statements, fn
-        %AST.NodeStmt{id: "impl"} -> true
-        _ -> false
-      end)
+      impl_stmt =
+        Enum.find(ast.statements, fn
+          %AST.NodeStmt{id: "impl"} -> true
+          _ -> false
+        end)
 
       assert impl_stmt.attrs["goal_gate"] == "true"
       assert impl_stmt.attrs["max_retries"] == "3"
@@ -221,10 +226,11 @@ defmodule Attractor.Pipeline.DOT.ParserTest do
 
       assert {:ok, %AST.Graph{} = ast} = Parser.parse(source)
 
-      gate = Enum.find(ast.statements, fn
-        %AST.NodeStmt{id: "review_gate"} -> true
-        _ -> false
-      end)
+      gate =
+        Enum.find(ast.statements, fn
+          %AST.NodeStmt{id: "review_gate"} -> true
+          _ -> false
+        end)
 
       assert gate.attrs["shape"] == "hexagon"
       assert gate.attrs["label"] == "Review Changes"

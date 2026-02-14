@@ -94,10 +94,11 @@ defmodule Attractor.Agent.ExecutionEnv.Local do
             %{
               name: name,
               is_dir: match?({:ok, %{type: :directory}}, stat),
-              size: case stat do
-                {:ok, %{size: s}} -> s
-                _ -> nil
-              end
+              size:
+                case stat do
+                  {:ok, %{size: s}} -> s
+                  _ -> nil
+                end
             }
           end)
 

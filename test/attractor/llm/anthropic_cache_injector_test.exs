@@ -30,7 +30,13 @@ defmodule Attractor.LLM.Provider.Anthropic.CacheInjectorTest do
 
       result = CacheInjector.inject(body)
 
-      assert [%{"type" => "text", "text" => "You are helpful.", "cache_control" => @cache_control}] =
+      assert [
+               %{
+                 "type" => "text",
+                 "text" => "You are helpful.",
+                 "cache_control" => @cache_control
+               }
+             ] =
                result["system"]
     end
 
@@ -55,10 +61,13 @@ defmodule Attractor.LLM.Provider.Anthropic.CacheInjectorTest do
         "messages" => [
           %{"role" => "user", "content" => [%{"type" => "text", "text" => "First question"}]},
           %{"role" => "assistant", "content" => [%{"type" => "text", "text" => "Answer"}]},
-          %{"role" => "user", "content" => [
-            %{"type" => "text", "text" => "Part 1"},
-            %{"type" => "text", "text" => "Part 2"}
-          ]}
+          %{
+            "role" => "user",
+            "content" => [
+              %{"type" => "text", "text" => "Part 1"},
+              %{"type" => "text", "text" => "Part 2"}
+            ]
+          }
         ]
       }
 

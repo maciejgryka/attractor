@@ -23,7 +23,8 @@ defmodule Attractor.LLM.Provider.Util.HTTP do
       )
 
     case Req.request(req) do
-      {:ok, %Req.Response{status: status, body: body, headers: resp_headers}} when status in 200..299 ->
+      {:ok, %Req.Response{status: status, body: body, headers: resp_headers}}
+      when status in 200..299 ->
         {:ok, %{status: status, body: body, headers: resp_headers}}
 
       {:ok, %Req.Response{status: status, body: body, headers: resp_headers}} ->
@@ -36,7 +37,8 @@ defmodule Attractor.LLM.Provider.Util.HTTP do
         {:error, %Attractor.LLM.Error.NetworkError{message: "Network error: #{inspect(reason)}"}}
 
       {:error, exception} ->
-        {:error, %Attractor.LLM.Error.NetworkError{message: "Request failed: #{inspect(exception)}"}}
+        {:error,
+         %Attractor.LLM.Error.NetworkError{message: "Request failed: #{inspect(exception)}"}}
     end
   end
 
@@ -44,7 +46,8 @@ defmodule Attractor.LLM.Provider.Util.HTTP do
   POST JSON to an endpoint and stream the response body via SSE.
   Returns `{:ok, stream}` where stream is an enumerable of binary chunks.
   """
-  @spec post_stream(String.t(), map(), keyword()) :: {:ok, Enumerable.t()} | {:error, Exception.t()}
+  @spec post_stream(String.t(), map(), keyword()) ::
+          {:ok, Enumerable.t()} | {:error, Exception.t()}
   def post_stream(url, body, opts \\ []) do
     headers = Keyword.get(opts, :headers, %{})
     timeout = Keyword.get(opts, :timeout, 120_000)
@@ -114,7 +117,9 @@ defmodule Attractor.LLM.Provider.Util.HTTP do
   @spec extract_retry_after(%{headers: map()}) :: float() | nil
   def extract_retry_after(%{headers: headers}) do
     case get_header(headers, "retry-after") do
-      nil -> nil
+      nil ->
+        nil
+
       value ->
         case Float.parse(value) do
           {f, _} -> f

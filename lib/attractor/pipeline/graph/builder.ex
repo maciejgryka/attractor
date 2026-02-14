@@ -66,7 +66,9 @@ defmodule Attractor.Pipeline.Graph.Builder do
   defp process_statement(%AST.SubgraphStmt{name: name, statements: stmts}, state, scope_classes) do
     # Derive class from subgraph label
     subgraph_class = derive_class(name, stmts)
-    new_scope_classes = if subgraph_class, do: scope_classes ++ [subgraph_class], else: scope_classes
+
+    new_scope_classes =
+      if subgraph_class, do: scope_classes ++ [subgraph_class], else: scope_classes
 
     # Process subgraph statements with inherited scope
     sub_state = %{state | node_defaults: state.node_defaults, edge_defaults: state.edge_defaults}
@@ -90,8 +92,8 @@ defmodule Attractor.Pipeline.Graph.Builder do
       existing = Map.get(merged, "class", "")
 
       all_classes =
-        (String.split(existing, ",") |> Enum.map(&String.trim/1) |> Enum.reject(&(&1 == "")))
-        ++ scope_classes
+        (String.split(existing, ",") |> Enum.map(&String.trim/1) |> Enum.reject(&(&1 == ""))) ++
+          scope_classes
 
       Map.put(merged, "class", Enum.join(all_classes, ","))
     else

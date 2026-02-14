@@ -20,7 +20,9 @@ defmodule Attractor.LLM.Provider.Util.SSE do
     # Last part may be incomplete
     {complete_events, leftover} =
       case parts do
-        [] -> {[], ""}
+        [] ->
+          {[], ""}
+
         _ ->
           {List.delete_at(parts, -1), List.last(parts)}
       end
@@ -72,7 +74,9 @@ defmodule Attractor.LLM.Provider.Util.SSE do
       end)
 
     case data_lines do
-      [] -> nil
+      [] ->
+        nil
+
       _ ->
         data = data_lines |> Enum.reverse() |> Enum.join("\n")
         {event_type || "message", data}

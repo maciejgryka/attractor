@@ -9,8 +9,21 @@ defmodule Attractor.LLM.StreamAccumulatorTest do
 
       acc = StreamAccumulator.process(acc, %StreamEvent{type: :stream_start})
       acc = StreamAccumulator.process(acc, %StreamEvent{type: :text_start, text_id: "0"})
-      acc = StreamAccumulator.process(acc, %StreamEvent{type: :text_delta, delta: "Hello ", text_id: "0"})
-      acc = StreamAccumulator.process(acc, %StreamEvent{type: :text_delta, delta: "world", text_id: "0"})
+
+      acc =
+        StreamAccumulator.process(acc, %StreamEvent{
+          type: :text_delta,
+          delta: "Hello ",
+          text_id: "0"
+        })
+
+      acc =
+        StreamAccumulator.process(acc, %StreamEvent{
+          type: :text_delta,
+          delta: "world",
+          text_id: "0"
+        })
+
       acc = StreamAccumulator.process(acc, %StreamEvent{type: :text_end, text_id: "0"})
 
       acc =
@@ -30,10 +43,26 @@ defmodule Attractor.LLM.StreamAccumulatorTest do
       acc = %StreamAccumulator{}
 
       acc = StreamAccumulator.process(acc, %StreamEvent{type: :reasoning_start})
-      acc = StreamAccumulator.process(acc, %StreamEvent{type: :reasoning_delta, reasoning_delta: "Step 1. "})
-      acc = StreamAccumulator.process(acc, %StreamEvent{type: :reasoning_delta, reasoning_delta: "Step 2."})
+
+      acc =
+        StreamAccumulator.process(acc, %StreamEvent{
+          type: :reasoning_delta,
+          reasoning_delta: "Step 1. "
+        })
+
+      acc =
+        StreamAccumulator.process(acc, %StreamEvent{
+          type: :reasoning_delta,
+          reasoning_delta: "Step 2."
+        })
+
       acc = StreamAccumulator.process(acc, %StreamEvent{type: :reasoning_end})
-      acc = StreamAccumulator.process(acc, %StreamEvent{type: :finish, finish_reason: FinishReason.new(:stop)})
+
+      acc =
+        StreamAccumulator.process(acc, %StreamEvent{
+          type: :finish,
+          finish_reason: FinishReason.new(:stop)
+        })
 
       response = StreamAccumulator.response(acc)
       assert Attractor.LLM.Response.reasoning(response) == "Step 1. Step 2."

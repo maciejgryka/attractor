@@ -107,7 +107,11 @@ defmodule Attractor.Agent.Session do
   end
 
   @impl true
-  def handle_call({:submit, input}, _from, {%State{state: session_state} = state, profile, exec_env, complete_fn})
+  def handle_call(
+        {:submit, input},
+        _from,
+        {%State{state: session_state} = state, profile, exec_env, complete_fn}
+      )
       when session_state in [:idle, :awaiting_input] do
     # Append user turn
     user_turn = UserTurn.new(input)

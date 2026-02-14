@@ -62,7 +62,8 @@ defmodule Attractor.Pipeline.Stylesheet do
     |> MapSet.new()
   end
 
-  defp apply_property(%Node{} = node, prop, value, explicit) when prop in @recognized_properties do
+  defp apply_property(%Node{} = node, prop, value, explicit)
+       when prop in @recognized_properties do
     # Never override explicit node attributes
     if MapSet.member?(explicit, prop) do
       node

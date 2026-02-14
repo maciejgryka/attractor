@@ -16,7 +16,8 @@ defmodule Attractor.Pipeline.Handler.ManagerLoopHandler do
     do_loop(context, poll_interval, max_cycles, stop_condition, 1)
   end
 
-  defp do_loop(context, _poll_interval, max_cycles, _stop_condition, cycle) when cycle > max_cycles do
+  defp do_loop(context, _poll_interval, max_cycles, _stop_condition, cycle)
+       when cycle > max_cycles do
     {Outcome.fail("Max cycles exceeded"), context}
   end
 
