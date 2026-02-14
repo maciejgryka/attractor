@@ -1,12 +1,12 @@
 defmodule Attractor.Agent.SessionTest do
   use ExUnit.Case, async: true
 
+  alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Profile.Anthropic
   alias Attractor.Agent.Session
   alias Attractor.Agent.Session.Config
-  alias Attractor.Agent.Profile.Anthropic
-  alias Attractor.Agent.ExecutionEnv.Local
-  alias Attractor.Agent.EventEmitter
-  alias Attractor.LLM.{Response, Message, ContentPart, FinishReason, Usage}
+  alias Attractor.LLM.{ContentPart, FinishReason, Message, Response, Usage}
 
   setup do
     tmp_dir = Path.join(System.tmp_dir!(), "attractor_session_test_#{:rand.uniform(100_000)}")

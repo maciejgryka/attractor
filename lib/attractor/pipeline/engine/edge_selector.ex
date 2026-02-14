@@ -12,18 +12,14 @@ defmodule Attractor.Pipeline.Engine.EdgeSelector do
   def select_edge(graph, node_id, outcome, context) do
     edges = Graph.outgoing_edges(graph, node_id)
 
-    if edges == [] do
-      nil
-    else
+    if edges != [] do
       # Step 1: Condition matching
       condition_matched =
         Enum.filter(edges, fn edge ->
           edge.condition != "" && Evaluator.evaluate(edge.condition, outcome, context)
         end)
 
-      if condition_matched != [] do
-        best_by_weight_then_lexical(condition_matched)
-      else
+      if condition_matched == [] do
         # Step 2: Preferred label
         preferred =
           if outcome.preferred_label != "" do
@@ -49,14 +45,16 @@ defmodule Attractor.Pipeline.Engine.EdgeSelector do
             # Step 4 & 5: Weight with lexical tiebreak (unconditional edges only)
             unconditional = Enum.filter(edges, fn edge -> edge.condition == "" end)
 
-            if unconditional != [] do
-              best_by_weight_then_lexical(unconditional)
-            else
+            if unconditional == [] do
               # Fallback: any edge
               best_by_weight_then_lexical(edges)
+            else
+              best_by_weight_then_lexical(unconditional)
             end
           end
         end
+      else
+        best_by_weight_then_lexical(condition_matched)
       end
     end
   end

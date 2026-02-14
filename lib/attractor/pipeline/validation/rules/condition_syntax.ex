@@ -10,7 +10,9 @@ defmodule Attractor.Pipeline.Validation.Rules.ConditionSyntax do
   @impl true
   def apply(graph) do
     Enum.flat_map(graph.edges, fn edge ->
-      if edge.condition != "" do
+      if edge.condition == "" do
+        []
+      else
         case Parser.parse(edge.condition) do
           {:ok, _} ->
             []
@@ -24,8 +26,6 @@ defmodule Attractor.Pipeline.Validation.Rules.ConditionSyntax do
               )
             ]
         end
-      else
-        []
       end
     end)
   end

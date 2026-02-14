@@ -1,7 +1,7 @@
 defmodule Attractor.LLM.ToolExecutorTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.LLM.{Tool, ToolCall, ToolResult, ToolExecutor}
+  alias Attractor.LLM.{Tool, ToolCall, ToolExecutor, ToolResult}
 
   describe "execute_all_tools/2" do
     test "executes tools concurrently and returns results in order" do

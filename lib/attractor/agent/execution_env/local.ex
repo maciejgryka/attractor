@@ -8,7 +8,7 @@ defmodule Attractor.Agent.ExecutionEnv.Local do
 
   @behaviour Attractor.Agent.ExecutionEnv.Behaviour
 
-  alias Attractor.Agent.ExecutionEnv.{ExecResult, EnvFilter}
+  alias Attractor.Agent.ExecutionEnv.{EnvFilter, ExecResult}
 
   @type t :: %__MODULE__{
           working_dir: String.t(),

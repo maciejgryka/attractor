@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.OpenAI.ApplyPatchTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.Agent.Tool.OpenAI.ApplyPatch
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.OpenAI.ApplyPatch
 
   setup do
     tmp_dir = Path.join(System.tmp_dir!(), "attractor_patch_test_#{:rand.uniform(100_000)}")

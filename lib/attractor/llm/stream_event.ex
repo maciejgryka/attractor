@@ -3,7 +3,7 @@ defmodule Attractor.LLM.StreamEvent do
   Unified stream event. All provider-specific SSE formats are normalized into this model.
   """
 
-  alias Attractor.LLM.{FinishReason, Usage, Response}
+  alias Attractor.LLM.{FinishReason, Response, Usage}
 
   @type event_type ::
           :stream_start

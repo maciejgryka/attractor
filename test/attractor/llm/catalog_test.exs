@@ -26,12 +26,12 @@ defmodule Attractor.LLM.CatalogTest do
   describe "list_models/1" do
     test "returns all models when provider is nil" do
       models = Catalog.list_models(nil)
-      assert length(models) > 0
+      refute Enum.empty?(models)
     end
 
     test "filters by provider" do
       models = Catalog.list_models("anthropic")
-      assert length(models) > 0
+      refute Enum.empty?(models)
       assert Enum.all?(models, &(&1.provider == "anthropic"))
     end
 

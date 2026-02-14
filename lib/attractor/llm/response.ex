@@ -4,7 +4,7 @@ defmodule Attractor.LLM.Response do
   text, tool_calls, and reasoning content.
   """
 
-  alias Attractor.LLM.{Message, FinishReason, Usage, Warning, RateLimitInfo}
+  alias Attractor.LLM.{FinishReason, Message, RateLimitInfo, Usage, Warning}
 
   @type t :: %__MODULE__{
           id: String.t(),

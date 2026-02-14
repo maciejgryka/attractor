@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Shared.WriteFile do
   @moduledoc "write_file tool implementation."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool() :: RegisteredTool.t()
   def registered_tool do

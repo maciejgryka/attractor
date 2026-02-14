@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Gemini.ReadManyFiles do
   @moduledoc "Gemini-specific read_many_files tool for batch file reading."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool() :: RegisteredTool.t()
   def registered_tool do

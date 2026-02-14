@@ -133,12 +133,12 @@ defmodule Attractor.Pipeline.DOT.Lexer do
 
   @doc false
   def parse_float_tokens(parts) do
-    parts |> Enum.map(&to_string_part/1) |> Enum.join() |> String.to_float()
+    parts |> Enum.map_join(&to_string_part/1) |> String.to_float()
   end
 
   @doc false
   def parse_int_tokens(parts) do
-    parts |> Enum.map(&to_string_part/1) |> Enum.join() |> String.to_integer()
+    parts |> Enum.map_join(&to_string_part/1) |> String.to_integer()
   end
 
   defp to_string_part(i) when is_integer(i), do: <<i::utf8>>

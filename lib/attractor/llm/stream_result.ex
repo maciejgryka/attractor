@@ -5,7 +5,7 @@ defmodule Attractor.LLM.StreamResult do
   `response/1` for the accumulated response after the stream ends.
   """
 
-  alias Attractor.LLM.{StreamAccumulator, Response}
+  alias Attractor.LLM.{Response, StreamAccumulator}
 
   @type t :: %__MODULE__{
           events: Enumerable.t(),

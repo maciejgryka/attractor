@@ -10,8 +10,8 @@ defmodule Attractor.Agent.SystemPrompt.Builder do
   5. User instructions override
   """
 
-  alias Attractor.Agent.SystemPrompt.{EnvironmentContext, ProjectDocs}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.SystemPrompt.{EnvironmentContext, ProjectDocs}
 
   @doc "Build the complete system prompt."
   @spec build(term(), Local.t(), String.t() | nil) :: String.t()

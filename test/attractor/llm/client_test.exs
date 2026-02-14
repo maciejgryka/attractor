@@ -1,7 +1,7 @@
 defmodule Attractor.LLM.ClientTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.LLM.{Client, Request, Response, Message, FinishReason, Usage}
+  alias Attractor.LLM.{Client, FinishReason, Message, Request, Response, Usage}
   alias Attractor.LLM.Error.ConfigurationError
 
   defmodule MockProvider do

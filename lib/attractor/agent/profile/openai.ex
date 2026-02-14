@@ -8,9 +8,9 @@ defmodule Attractor.Agent.Profile.OpenAI do
 
   @behaviour Attractor.Agent.Profile.Behaviour
 
+  alias Attractor.Agent.Tool.OpenAI.ApplyPatch
   alias Attractor.Agent.Tool.Registry
   alias Attractor.Agent.Tool.Shared
-  alias Attractor.Agent.Tool.OpenAI.ApplyPatch
 
   @type t :: %__MODULE__{
           model: String.t(),

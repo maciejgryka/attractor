@@ -3,7 +3,7 @@ defmodule Attractor.LLM.StepResult do
   Result of a single LLM round within a multi-step operation.
   """
 
-  alias Attractor.LLM.{FinishReason, Usage, Response, ToolCall, ToolResult, Warning}
+  alias Attractor.LLM.{FinishReason, Response, ToolCall, ToolResult, Usage, Warning}
 
   @type t :: %__MODULE__{
           text: String.t(),

@@ -42,9 +42,7 @@ defmodule Attractor.Agent.Session.LoopDetection do
 
   defp check_patterns(recent, window_size) do
     Enum.any?([1, 2, 3], fn pattern_len ->
-      if rem(window_size, pattern_len) != 0 do
-        false
-      else
+      if rem(window_size, pattern_len) == 0 do
         pattern = Enum.take(recent, pattern_len)
 
         Enum.all?(
@@ -54,6 +52,8 @@ defmodule Attractor.Agent.Session.LoopDetection do
             chunk == pattern
           end
         )
+      else
+        false
       end
     end)
   end

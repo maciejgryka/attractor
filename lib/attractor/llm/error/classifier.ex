@@ -13,7 +13,7 @@ defmodule Attractor.LLM.Error.Classifier do
     message = extract_message(body)
     error_code = extract_error_code(body)
     retry_after = opts[:retry_after]
-    raw = if is_map(body), do: body, else: nil
+    raw = if is_map(body), do: body
 
     base_attrs = [
       message: message,

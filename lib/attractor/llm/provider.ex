@@ -8,7 +8,7 @@ defmodule Attractor.LLM.Provider do
 
   alias Attractor.LLM.{Request, Response}
 
-  @doc "The provider name (e.g., \"openai\", \"anthropic\", \"gemini\")."
+  @doc ~s{The provider name (e.g., "openai", "anthropic", "gemini").}
   @callback name() :: String.t()
 
   @doc """

@@ -1,9 +1,9 @@
 defmodule Attractor.Agent.Tool.Subagent.SpawnAgent do
   @moduledoc "spawn_agent tool for creating subagent sessions."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.Session
   alias Attractor.Agent.Session.Config
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool(non_neg_integer(), term(), term(), function()) :: RegisteredTool.t()
   def registered_tool(current_depth, profile, exec_env, complete_fn) do

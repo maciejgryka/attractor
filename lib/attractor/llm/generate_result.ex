@@ -3,7 +3,7 @@ defmodule Attractor.LLM.GenerateResult do
   Result of a high-level `generate/1` call, including multi-step tool loop results.
   """
 
-  alias Attractor.LLM.{FinishReason, Usage, Response, ToolCall, ToolResult, StepResult}
+  alias Attractor.LLM.{FinishReason, Response, StepResult, ToolCall, ToolResult, Usage}
 
   @type t :: %__MODULE__{
           text: String.t(),

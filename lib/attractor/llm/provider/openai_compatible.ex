@@ -10,17 +10,17 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
   @behaviour Attractor.LLM.Provider
 
   alias Attractor.LLM.{
-    Request,
-    Response,
-    Message,
     ContentPart,
     FinishReason,
-    Usage,
-    StreamEvent
+    Message,
+    Request,
+    Response,
+    StreamEvent,
+    Usage
   }
 
-  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
   alias Attractor.LLM.Error.Classifier
+  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
 
   @type config :: %{
           :api_key => String.t(),
@@ -150,9 +150,11 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
 
     message = %{"role" => "assistant"}
 
-    message = if text != "", do: Map.put(message, "content", text), else: message
+    message = if text == "", do: message, else: Map.put(message, "content", text)
 
-    if tool_calls != [] do
+    if tool_calls == [] do
+      message
+    else
       tcs =
         Enum.map(tool_calls, fn part ->
           tc = part.tool_call
@@ -166,8 +168,6 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
         end)
 
       Map.put(message, "tool_calls", tcs)
-    else
-      message
     end
   end
 
@@ -354,7 +354,7 @@ defmodule Attractor.LLM.Provider.OpenAICompatible do
     # Check for finish
     events =
       if choice["finish_reason"] do
-        usage = if json["usage"], do: parse_usage(json["usage"]), else: nil
+        usage = if json["usage"], do: parse_usage(json["usage"])
 
         events ++
           [

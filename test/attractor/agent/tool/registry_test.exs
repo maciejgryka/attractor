@@ -1,7 +1,7 @@
 defmodule Attractor.Agent.Tool.RegistryTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.Agent.Tool.{Registry, Definition, RegisteredTool}
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool, Registry}
 
   setup do
     registry = Registry.new()

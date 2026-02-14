@@ -8,9 +8,9 @@ defmodule Attractor.Agent.Profile.Gemini do
 
   @behaviour Attractor.Agent.Profile.Behaviour
 
+  alias Attractor.Agent.Tool.Gemini.{ListDir, ReadManyFiles}
   alias Attractor.Agent.Tool.Registry
   alias Attractor.Agent.Tool.Shared
-  alias Attractor.Agent.Tool.Gemini.{ReadManyFiles, ListDir}
 
   @type t :: %__MODULE__{
           model: String.t(),

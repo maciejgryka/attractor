@@ -7,14 +7,14 @@ defmodule Attractor.Agent.Session.History do
   """
 
   alias Attractor.Agent.Turn.{
-    UserTurn,
     AssistantTurn,
-    ToolResultsTurn,
+    SteeringTurn,
     SystemTurn,
-    SteeringTurn
+    ToolResultsTurn,
+    UserTurn
   }
 
-  alias Attractor.LLM.{Message, ContentPart}
+  alias Attractor.LLM.{ContentPart, Message}
 
   @doc "Convert a list of turns to a list of LLM messages."
   @spec turns_to_messages([Attractor.Agent.Turn.t()]) :: [Message.t()]

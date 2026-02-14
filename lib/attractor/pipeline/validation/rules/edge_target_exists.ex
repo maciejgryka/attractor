@@ -14,27 +14,27 @@ defmodule Attractor.Pipeline.Validation.Rules.EdgeTargetExists do
       errors = []
 
       errors =
-        if !MapSet.member?(node_ids, edge.from) do
+        if MapSet.member?(node_ids, edge.from) do
+          errors
+        else
           [
             Diagnostic.error("edge_target_exists", "Edge source '#{edge.from}' does not exist",
               edge: {edge.from, edge.to}
             )
             | errors
           ]
-        else
-          errors
         end
 
       errors =
-        if !MapSet.member?(node_ids, edge.to) do
+        if MapSet.member?(node_ids, edge.to) do
+          errors
+        else
           [
             Diagnostic.error("edge_target_exists", "Edge target '#{edge.to}' does not exist",
               edge: {edge.from, edge.to}
             )
             | errors
           ]
-        else
-          errors
         end
 
       errors

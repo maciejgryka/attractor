@@ -28,7 +28,8 @@ defmodule Attractor.MixProject do
       {:jason, "~> 1.4"},
       {:nimble_parsec, "~> 1.4"},
       {:ex_json_schema, "~> 0.10"},
-      {:phoenix_pubsub, "~> 2.1"}
+      {:phoenix_pubsub, "~> 2.1"},
+      {:quokka, "~> 2.12", only: [:dev, :test], runtime: false}
     ]
   end
 end

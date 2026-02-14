@@ -5,8 +5,8 @@ defmodule Attractor.Agent.Tool.OpenAI.ApplyPatch do
   Supports: Add File, Delete File, Update File (with optional Move to).
   """
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool() :: RegisteredTool.t()
   def registered_tool do
@@ -62,9 +62,7 @@ defmodule Attractor.Agent.Tool.OpenAI.ApplyPatch do
   defp parse_patch(text) do
     text = String.trim(text)
 
-    unless String.starts_with?(text, "*** Begin Patch") do
-      {:error, "Patch must start with '*** Begin Patch'"}
-    else
+    if String.starts_with?(text, "*** Begin Patch") do
       lines = String.split(text, "\n")
       # Remove the Begin/End Patch markers
       lines = Enum.drop(lines, 1)
@@ -76,6 +74,8 @@ defmodule Attractor.Agent.Tool.OpenAI.ApplyPatch do
         end
 
       parse_operations(lines, [])
+    else
+      {:error, "Patch must start with '*** Begin Patch'"}
     end
   end
 

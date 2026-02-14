@@ -14,15 +14,15 @@ defmodule Attractor.Pipeline.Validation.Rules.ExitNoOutgoing do
     |> Enum.flat_map(fn exit_node ->
       outgoing = Graph.outgoing_edges(graph, exit_node.id)
 
-      if outgoing != [] do
+      if outgoing == [] do
+        []
+      else
         [
           Diagnostic.error("exit_no_outgoing", "Exit node '#{exit_node.id}' has outgoing edges",
             node_id: exit_node.id,
             fix: "Remove edges from the exit node"
           )
         ]
-      else
-        []
       end
     end)
   end

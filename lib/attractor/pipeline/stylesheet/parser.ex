@@ -29,10 +29,10 @@ defmodule Attractor.Pipeline.Stylesheet.Parser do
 
   defp parse_rule(source, acc) do
     with {:ok, selector, rest} <- parse_selector(source),
-         rest <- skip_ws(rest),
+         rest = skip_ws(rest),
          {:ok, rest} <- expect_char(rest, "{"),
          {:ok, declarations, rest} <- parse_declarations(rest),
-         rest <- skip_ws(rest),
+         rest = skip_ws(rest),
          {:ok, rest} <- expect_char(rest, "}") do
       rule = %Rule{selector: selector, declarations: declarations}
       parse_rules(rest, [rule | acc])

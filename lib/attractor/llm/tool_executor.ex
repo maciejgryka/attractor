@@ -5,14 +5,14 @@ defmodule Attractor.LLM.ToolExecutor do
 
   alias Attractor.LLM.{
     Client,
+    GenerateResult,
+    Message,
     Request,
     Response,
-    Message,
+    StepResult,
     Tool,
     ToolCall,
     ToolResult,
-    StepResult,
-    GenerateResult,
     Usage
   }
 
@@ -170,7 +170,7 @@ defmodule Attractor.LLM.ToolExecutor do
         id: tc.id,
         name: tc.name,
         arguments: normalize_arguments(tc.arguments),
-        raw_arguments: if(is_binary(tc.arguments), do: tc.arguments, else: nil)
+        raw_arguments: if(is_binary(tc.arguments), do: tc.arguments)
       }
     end)
   end

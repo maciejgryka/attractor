@@ -1,9 +1,9 @@
 defmodule Attractor.Agent.Tool.Shared.Shell do
   @moduledoc "shell tool implementation. Executes commands with timeout enforcement."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
-  alias Attractor.Agent.ExecutionEnv.Local
   alias Attractor.Agent.ExecutionEnv.ExecResult
+  alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool(non_neg_integer()) :: RegisteredTool.t()
   def registered_tool(default_timeout_ms \\ 10_000) do
@@ -64,25 +64,25 @@ defmodule Attractor.Agent.Tool.Shared.Shell do
     parts = []
 
     parts =
-      if result.stdout != "" do
-        parts ++ [result.stdout]
-      else
+      if result.stdout == "" do
         parts
+      else
+        parts ++ [result.stdout]
       end
 
     parts =
-      if result.stderr != "" do
-        parts ++ ["STDERR:\n#{result.stderr}"]
-      else
+      if result.stderr == "" do
         parts
+      else
+        parts ++ ["STDERR:\n#{result.stderr}"]
       end
 
     output = Enum.join(parts, "\n")
 
-    if result.exit_code != 0 do
-      output <> "\n\n[Exit code: #{result.exit_code}]"
-    else
+    if result.exit_code == 0 do
       output
+    else
+      output <> "\n\n[Exit code: #{result.exit_code}]"
     end
   end
 end

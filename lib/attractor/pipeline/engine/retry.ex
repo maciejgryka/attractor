@@ -81,41 +81,39 @@ defmodule Attractor.Pipeline.Engine.Retry do
   end
 
   defp do_retry(node, context, graph, logs_root, policy, execute_fn, attempt) do
-    try do
-      {outcome, new_context} = execute_fn.(node, context, graph, logs_root)
+    {outcome, new_context} = execute_fn.(node, context, graph, logs_root)
 
-      cond do
-        outcome.status in [:success, :partial_success] ->
-          {outcome, new_context}
+    cond do
+      outcome.status in [:success, :partial_success] ->
+        {outcome, new_context}
 
-        outcome.status == :retry && attempt < policy.max_attempts ->
-          delay = delay_for_attempt(attempt, policy.backoff)
-          Process.sleep(delay)
-          do_retry(node, new_context, graph, logs_root, policy, execute_fn, attempt + 1)
+      outcome.status == :retry && attempt < policy.max_attempts ->
+        delay = delay_for_attempt(attempt, policy.backoff)
+        Process.sleep(delay)
+        do_retry(node, new_context, graph, logs_root, policy, execute_fn, attempt + 1)
 
-        outcome.status == :retry && attempt >= policy.max_attempts ->
-          if node.allow_partial do
-            {Outcome.new(:partial_success, notes: "retries exhausted, partial accepted"),
-             new_context}
-          else
-            {Outcome.fail("max retries exceeded"), new_context}
-          end
-
-        outcome.status == :fail ->
-          {outcome, new_context}
-
-        true ->
-          {outcome, new_context}
-      end
-    rescue
-      e ->
-        if attempt < policy.max_attempts do
-          delay = delay_for_attempt(attempt, policy.backoff)
-          Process.sleep(delay)
-          do_retry(node, context, graph, logs_root, policy, execute_fn, attempt + 1)
+      outcome.status == :retry && attempt >= policy.max_attempts ->
+        if node.allow_partial do
+          {Outcome.new(:partial_success, notes: "retries exhausted, partial accepted"),
+           new_context}
         else
-          {Outcome.fail(Exception.message(e)), context}
+          {Outcome.fail("max retries exceeded"), new_context}
         end
+
+      outcome.status == :fail ->
+        {outcome, new_context}
+
+      true ->
+        {outcome, new_context}
     end
+  rescue
+    e ->
+      if attempt < policy.max_attempts do
+        delay = delay_for_attempt(attempt, policy.backoff)
+        Process.sleep(delay)
+        do_retry(node, context, graph, logs_root, policy, execute_fn, attempt + 1)
+      else
+        {Outcome.fail(Exception.message(e)), context}
+      end
   end
 end

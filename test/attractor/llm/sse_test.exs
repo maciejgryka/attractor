@@ -5,17 +5,17 @@ defmodule Attractor.LLM.Provider.Util.SSETest do
 
   describe "parse_chunk/2" do
     test "parses a complete SSE event" do
-      chunk = "event: message_start\ndata: {\"type\":\"message_start\"}\n\n"
+      chunk = ~s(event: message_start\ndata: {"type":"message_start"}\n\n)
       {events, leftover} = SSE.parse_chunk(chunk)
 
       assert [{event_type, data}] = events
       assert event_type == "message_start"
-      assert data == "{\"type\":\"message_start\"}"
+      assert data == ~s({"type":"message_start"})
       assert leftover == ""
     end
 
     test "handles multiple events in one chunk" do
-      chunk = "event: start\ndata: {\"a\":1}\n\nevent: delta\ndata: {\"b\":2}\n\n"
+      chunk = ~s(event: start\ndata: {"a":1}\n\nevent: delta\ndata: {"b":2}\n\n)
       {events, leftover} = SSE.parse_chunk(chunk)
 
       assert length(events) == 2

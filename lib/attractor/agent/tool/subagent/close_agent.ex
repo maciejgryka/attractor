@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Subagent.CloseAgent do
   @moduledoc "close_agent tool for terminating subagents."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.Session
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool(%{String.t() => pid()}) :: RegisteredTool.t()
   def registered_tool(subagents_ref) do

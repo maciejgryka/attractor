@@ -12,13 +12,13 @@ defmodule Attractor.LLM do
   alias Attractor.LLM.{
     Client,
     DefaultClient,
+    GenerateResult,
+    Message,
     Request,
     Response,
-    Message,
-    GenerateResult,
-    ToolExecutor,
+    ResponseFormat,
     RetryPolicy,
-    ResponseFormat
+    ToolExecutor
   }
 
   alias Attractor.LLM.Error.{ConfigurationError, NoObjectGeneratedError}
@@ -51,18 +51,7 @@ defmodule Attractor.LLM do
       tools = Keyword.get(opts, :tools, [])
       active_tools = Enum.filter(tools, & &1.execute)
 
-      if active_tools != [] do
-        max_rounds = Keyword.get(opts, :max_tool_rounds, 1)
-        stop_when = Keyword.get(opts, :stop_when)
-        max_retries = Keyword.get(opts, :max_retries, 2)
-        retry_policy = %RetryPolicy{max_retries: max_retries}
-
-        ToolExecutor.run(client, request, tools,
-          max_tool_rounds: max_rounds,
-          stop_when: stop_when,
-          retry_policy: retry_policy
-        )
-      else
+      if active_tools == [] do
         max_retries = Keyword.get(opts, :max_retries, 2)
         retry_policy = %RetryPolicy{max_retries: max_retries}
 
@@ -95,6 +84,17 @@ defmodule Attractor.LLM do
           {:error, error} ->
             {:error, error}
         end
+      else
+        max_rounds = Keyword.get(opts, :max_tool_rounds, 1)
+        stop_when = Keyword.get(opts, :stop_when)
+        max_retries = Keyword.get(opts, :max_retries, 2)
+        retry_policy = %RetryPolicy{max_retries: max_retries}
+
+        ToolExecutor.run(client, request, tools,
+          max_tool_rounds: max_rounds,
+          stop_when: stop_when,
+          retry_policy: retry_policy
+        )
       end
     end
   end
@@ -130,8 +130,7 @@ defmodule Attractor.LLM do
     opts =
       opts
       |> Keyword.put(:response_format, ResponseFormat.json_schema(schema, strict))
-      |> Keyword.delete(:schema)
-      |> Keyword.delete(:strict)
+      |> Keyword.drop([:schema, :strict])
 
     case generate(opts) do
       {:ok, result} ->
@@ -177,8 +176,7 @@ defmodule Attractor.LLM do
     opts =
       opts
       |> Keyword.put(:response_format, ResponseFormat.json_schema(schema, strict))
-      |> Keyword.delete(:schema)
-      |> Keyword.delete(:strict)
+      |> Keyword.drop([:schema, :strict])
 
     stream(opts)
   end
@@ -214,51 +212,47 @@ defmodule Attractor.LLM do
   defp build_request(opts) do
     model = Keyword.get(opts, :model)
 
-    unless model do
-      {:error, %ConfigurationError{message: "`:model` is required"}}
-    else
+    if model do
       prompt = Keyword.get(opts, :prompt)
       messages = Keyword.get(opts, :messages)
       system = Keyword.get(opts, :system)
 
-      cond do
-        prompt && messages ->
-          {:error,
-           %ConfigurationError{message: "Provide either `:prompt` or `:messages`, not both"}}
+      if prompt && messages do
+        {:error,
+         %ConfigurationError{message: "Provide either `:prompt` or `:messages`, not both"}}
+      else
+        msgs = build_messages(system, prompt, messages)
 
-        true ->
-          msgs = build_messages(system, prompt, messages)
+        # Convert Tool structs to request tool definitions
+        tools = Keyword.get(opts, :tools)
 
-          # Convert Tool structs to request tool definitions
-          tools = Keyword.get(opts, :tools)
+        tool_defs =
+          if tools do
+            Enum.map(tools, fn tool ->
+              %{name: tool.name, description: tool.description, parameters: tool.parameters}
+            end)
+          end
 
-          tool_defs =
-            if tools do
-              Enum.map(tools, fn tool ->
-                %{name: tool.name, description: tool.description, parameters: tool.parameters}
-              end)
-            else
-              nil
-            end
+        request = %Request{
+          model: model,
+          messages: msgs,
+          provider: Keyword.get(opts, :provider),
+          tools: tool_defs,
+          tool_choice: Keyword.get(opts, :tool_choice),
+          response_format: Keyword.get(opts, :response_format),
+          temperature: Keyword.get(opts, :temperature),
+          top_p: Keyword.get(opts, :top_p),
+          max_tokens: Keyword.get(opts, :max_tokens),
+          stop_sequences: Keyword.get(opts, :stop_sequences),
+          reasoning_effort: Keyword.get(opts, :reasoning_effort),
+          metadata: Keyword.get(opts, :metadata),
+          provider_options: Keyword.get(opts, :provider_options)
+        }
 
-          request = %Request{
-            model: model,
-            messages: msgs,
-            provider: Keyword.get(opts, :provider),
-            tools: tool_defs,
-            tool_choice: Keyword.get(opts, :tool_choice),
-            response_format: Keyword.get(opts, :response_format),
-            temperature: Keyword.get(opts, :temperature),
-            top_p: Keyword.get(opts, :top_p),
-            max_tokens: Keyword.get(opts, :max_tokens),
-            stop_sequences: Keyword.get(opts, :stop_sequences),
-            reasoning_effort: Keyword.get(opts, :reasoning_effort),
-            metadata: Keyword.get(opts, :metadata),
-            provider_options: Keyword.get(opts, :provider_options)
-          }
-
-          {:ok, request}
+        {:ok, request}
       end
+    else
+      {:error, %ConfigurationError{message: "`:model` is required"}}
     end
   end
 
@@ -288,15 +282,13 @@ defmodule Attractor.LLM do
   end
 
   defp validate_schema(data, schema) do
-    try do
-      resolved = ExJsonSchema.Schema.resolve(schema)
+    resolved = ExJsonSchema.Schema.resolve(schema)
 
-      case ExJsonSchema.Validator.validate(resolved, data) do
-        :ok -> :ok
-        {:error, errors} -> {:error, errors}
-      end
-    rescue
-      _ -> :ok
+    case ExJsonSchema.Validator.validate(resolved, data) do
+      :ok -> :ok
+      {:error, errors} -> {:error, errors}
     end
+  rescue
+    _ -> :ok
   end
 end

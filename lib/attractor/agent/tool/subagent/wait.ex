@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Subagent.Wait do
   @moduledoc "wait tool for waiting on subagent completion."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.Session
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool(%{String.t() => pid()}) :: RegisteredTool.t()
   def registered_tool(subagents_ref) do

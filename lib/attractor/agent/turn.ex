@@ -2,11 +2,11 @@ defmodule Attractor.Agent.Turn do
   @moduledoc "Union type for all conversation turn types."
 
   alias Attractor.Agent.Turn.{
-    UserTurn,
     AssistantTurn,
-    ToolResultsTurn,
+    SteeringTurn,
     SystemTurn,
-    SteeringTurn
+    ToolResultsTurn,
+    UserTurn
   }
 
   @type t ::

@@ -2,7 +2,7 @@ defmodule Attractor.Agent.TurnTest do
   use ExUnit.Case, async: true
 
   alias Attractor.Agent.Turn
-  alias Attractor.Agent.Turn.{UserTurn, AssistantTurn, ToolResultsTurn, SystemTurn, SteeringTurn}
+  alias Attractor.Agent.Turn.{AssistantTurn, SteeringTurn, SystemTurn, ToolResultsTurn, UserTurn}
 
   test "UserTurn.new/1 sets content and timestamp" do
     turn = UserTurn.new("hello")

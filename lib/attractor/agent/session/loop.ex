@@ -6,11 +6,11 @@ defmodule Attractor.Agent.Session.Loop do
   execute tools -> drain steering -> loop detection -> continue or break.
   """
 
-  alias Attractor.Agent.Session.{State, History, Steering, LoopDetection, Context}
-  alias Attractor.Agent.Turn.{AssistantTurn, ToolResultsTurn}
-  alias Attractor.Agent.Tool.Executor
-  alias Attractor.Agent.SystemPrompt.Builder
   alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.Session.{Context, History, LoopDetection, State, Steering}
+  alias Attractor.Agent.SystemPrompt.Builder
+  alias Attractor.Agent.Tool.Executor
+  alias Attractor.Agent.Turn.{AssistantTurn, ToolResultsTurn}
   alias Attractor.LLM
 
   @doc """

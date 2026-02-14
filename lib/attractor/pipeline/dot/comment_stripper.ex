@@ -43,8 +43,7 @@ defmodule Attractor.Pipeline.DOT.CommentStripper do
   defp strip_line_comments(source) do
     source
     |> String.split("\n")
-    |> Enum.map(&strip_line_comment/1)
-    |> Enum.join("\n")
+    |> Enum.map_join("\n", &strip_line_comment/1)
   end
 
   defp strip_line_comment(line) do

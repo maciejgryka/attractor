@@ -9,18 +9,18 @@ defmodule Attractor.LLM.Provider.OpenAI do
   @behaviour Attractor.LLM.Provider
 
   alias Attractor.LLM.{
-    Request,
-    Response,
-    Message,
     ContentPart,
     FinishReason,
-    Usage,
+    Message,
+    RateLimitInfo,
+    Request,
+    Response,
     StreamEvent,
-    RateLimitInfo
+    Usage
   }
 
-  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
   alias Attractor.LLM.Error.Classifier
+  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
 
   @default_base_url "https://api.openai.com"
 
@@ -106,7 +106,7 @@ defmodule Attractor.LLM.Provider.OpenAI do
       "input" => input_items
     }
 
-    body = if instructions != "", do: Map.put(body, "instructions", instructions), else: body
+    body = if instructions == "", do: body, else: Map.put(body, "instructions", instructions)
 
     body =
       if request.max_tokens,
@@ -181,10 +181,10 @@ defmodule Attractor.LLM.Provider.OpenAI do
       end)
 
     items =
-      if text_content != [] do
-        items ++ [%{"type" => "message", "role" => "assistant", "content" => text_content}]
-      else
+      if text_content == [] do
         items
+      else
+        items ++ [%{"type" => "message", "role" => "assistant", "content" => text_content}]
       end
 
     # Tool calls are top-level function_call items

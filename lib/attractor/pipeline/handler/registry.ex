@@ -56,19 +56,17 @@ defmodule Attractor.Pipeline.Handler.Registry do
 
   @spec resolve(t(), Node.t()) :: module()
   def resolve(%__MODULE__{} = reg, %Node{} = node) do
-    cond do
-      # 1. Explicit type attribute
-      node.type != "" and Map.has_key?(reg.handlers, node.type) ->
-        Map.fetch!(reg.handlers, node.type)
-
+    # 1. Explicit type attribute
+    if node.type != "" and Map.has_key?(reg.handlers, node.type) do
+      Map.fetch!(reg.handlers, node.type)
+    else
       # 2. Shape-based resolution
-      true ->
-        handler_type = Map.get(@shape_to_type, node.shape, "codergen")
+      handler_type = Map.get(@shape_to_type, node.shape, "codergen")
 
-        case Map.get(reg.handlers, handler_type) do
-          nil -> reg.default_handler
-          handler -> handler
-        end
+      case Map.get(reg.handlers, handler_type) do
+        nil -> reg.default_handler
+        handler -> handler
+      end
     end
   end
 

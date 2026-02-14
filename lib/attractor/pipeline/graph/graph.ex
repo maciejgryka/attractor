@@ -3,7 +3,7 @@ defmodule Attractor.Pipeline.Graph do
   Immutable pipeline graph. Contains nodes, edges, and precomputed adjacency indexes.
   """
 
-  alias Attractor.Pipeline.Graph.{Node, Edge}
+  alias Attractor.Pipeline.Graph.{Edge, Node}
 
   @type t :: %__MODULE__{
           name: String.t(),

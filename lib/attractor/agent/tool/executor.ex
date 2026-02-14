@@ -5,8 +5,8 @@ defmodule Attractor.Agent.Tool.Executor do
   Supports parallel execution via Task.async_stream when the profile allows it.
   """
 
-  alias Attractor.Agent.Tool.{Registry, Truncation}
   alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.Tool.{Registry, Truncation}
 
   @type tool_result :: %{
           tool_call_id: String.t(),

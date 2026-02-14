@@ -1,7 +1,7 @@
 defmodule Attractor.LLM.StreamAccumulatorTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.LLM.{StreamAccumulator, StreamEvent, FinishReason, Usage}
+  alias Attractor.LLM.{FinishReason, StreamAccumulator, StreamEvent, Usage}
 
   describe "process/2 and response/1" do
     test "accumulates text deltas" do

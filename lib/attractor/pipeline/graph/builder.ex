@@ -88,7 +88,9 @@ defmodule Attractor.Pipeline.Graph.Builder do
     merged = Map.merge(defaults, explicit)
 
     # Add subgraph-derived classes
-    if scope_classes != [] do
+    if scope_classes == [] do
+      merged
+    else
       existing = Map.get(merged, "class", "")
 
       all_classes =
@@ -96,8 +98,6 @@ defmodule Attractor.Pipeline.Graph.Builder do
           scope_classes
 
       Map.put(merged, "class", Enum.join(all_classes, ","))
-    else
-      merged
     end
   end
 
@@ -138,8 +138,6 @@ defmodule Attractor.Pipeline.Graph.Builder do
       |> String.replace(~r/[^a-z0-9\s-]/, "")
       |> String.replace(~r/\s+/, "-")
       |> String.trim("-")
-    else
-      nil
     end
   end
 

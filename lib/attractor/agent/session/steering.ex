@@ -6,8 +6,8 @@ defmodule Attractor.Agent.Session.Steering do
   Follow-up messages are processed after the current input completes.
   """
 
-  alias Attractor.Agent.Turn.SteeringTurn
   alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.Turn.SteeringTurn
 
   @doc "Drain all steering messages from the queue into the history."
   @spec drain_steering(:queue.queue(String.t()), String.t()) ::

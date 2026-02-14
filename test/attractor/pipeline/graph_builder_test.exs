@@ -58,8 +58,8 @@ defmodule Attractor.Pipeline.Graph.BuilderTest do
 
     assert length(Graph.outgoing_edges(graph, "start")) == 1
     assert length(Graph.outgoing_edges(graph, "a")) == 1
-    assert length(Graph.outgoing_edges(graph, "exit")) == 0
-    assert length(Graph.incoming_edges(graph, "start")) == 0
+    assert Enum.empty?(Graph.outgoing_edges(graph, "exit"))
+    assert Enum.empty?(Graph.incoming_edges(graph, "start"))
     assert length(Graph.incoming_edges(graph, "a")) == 1
     assert length(Graph.incoming_edges(graph, "exit")) == 1
   end

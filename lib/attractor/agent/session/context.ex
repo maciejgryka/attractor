@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Session.Context do
   @moduledoc "Context window tracking and awareness."
 
-  alias Attractor.Agent.Session.History
   alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.Session.History
 
   @doc "Check context usage and emit warning if over 80% threshold."
   @spec check_context_usage([Attractor.Agent.Turn.t()], non_neg_integer(), String.t()) :: :ok

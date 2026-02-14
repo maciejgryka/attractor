@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Gemini.ListDir do
   @moduledoc "Gemini-specific list_dir tool for directory listing."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool() :: RegisteredTool.t()
   def registered_tool do
@@ -40,12 +40,11 @@ defmodule Attractor.Agent.Tool.Gemini.ListDir do
       {:ok, entries} ->
         output =
           entries
-          |> Enum.map(fn entry ->
+          |> Enum.map_join("\n", fn entry ->
             type = if entry.is_dir, do: "dir", else: "file"
             size = if entry.size, do: " (#{entry.size} bytes)", else: ""
             "#{type} #{entry.name}#{size}"
           end)
-          |> Enum.join("\n")
 
         {:ok, output}
 

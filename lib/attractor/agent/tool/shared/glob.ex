@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Shared.Glob do
   @moduledoc "glob tool implementation. Finds files by pattern, sorted by modification time."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.ExecutionEnv.Local
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool() :: RegisteredTool.t()
   def registered_tool do

@@ -198,10 +198,10 @@ defmodule Attractor.Pipeline.Engine.Runner do
       new_context = Context.set(new_context, "outcome", Atom.to_string(outcome.status))
 
       new_context =
-        if outcome.preferred_label != "" do
-          Context.set(new_context, "preferred_label", outcome.preferred_label)
-        else
+        if outcome.preferred_label == "" do
           new_context
+        else
+          Context.set(new_context, "preferred_label", outcome.preferred_label)
         end
 
       # Step 5: Save checkpoint (write to logs_root if configured)
@@ -274,10 +274,10 @@ defmodule Attractor.Pipeline.Engine.Runner do
     goal = Graph.goal(graph)
 
     context =
-      if goal != "" do
-        Context.set(context, "graph.goal", goal)
-      else
+      if goal == "" do
         context
+      else
+        Context.set(context, "graph.goal", goal)
       end
 
     # Mirror other graph attrs with "graph." prefix

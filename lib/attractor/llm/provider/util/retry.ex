@@ -25,12 +25,12 @@ defmodule Attractor.LLM.Provider.Util.Retry do
         if attempt < policy.max_retries and retryable?(error) do
           delay = calculate_delay(policy, error, attempt)
 
-          if delay != :abort do
+          if delay == :abort do
+            {:error, error}
+          else
             if policy.on_retry, do: policy.on_retry.(error, attempt, delay)
             Process.sleep(round(delay * 1000))
             do_retry(fun, policy, attempt + 1)
-          else
-            {:error, error}
           end
         else
           {:error, error}
@@ -47,7 +47,7 @@ defmodule Attractor.LLM.Provider.Util.Retry do
 
   defp calculate_delay(policy, error, attempt) do
     # If provider gave a retry-after, use it (if within max_delay)
-    retry_after = Map.get(error, :retry_after, nil)
+    retry_after = Map.get(error, :retry_after)
 
     if retry_after && retry_after > policy.max_delay do
       :abort

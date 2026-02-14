@@ -14,7 +14,9 @@ defmodule Attractor.Pipeline.Validation.Rules.StartNoIncoming do
       {:ok, start_node} ->
         incoming = Graph.incoming_edges(graph, start_node.id)
 
-        if incoming != [] do
+        if incoming == [] do
+          []
+        else
           [
             Diagnostic.error(
               "start_no_incoming",
@@ -23,8 +25,6 @@ defmodule Attractor.Pipeline.Validation.Rules.StartNoIncoming do
               fix: "Remove edges pointing to the start node"
             )
           ]
-        else
-          []
         end
 
       {:error, _} ->

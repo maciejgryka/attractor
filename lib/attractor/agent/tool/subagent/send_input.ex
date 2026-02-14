@@ -1,8 +1,8 @@
 defmodule Attractor.Agent.Tool.Subagent.SendInput do
   @moduledoc "send_input tool for communicating with running subagents."
 
-  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
   alias Attractor.Agent.Session
+  alias Attractor.Agent.Tool.{Definition, RegisteredTool}
 
   @spec registered_tool(%{String.t() => pid()}) :: RegisteredTool.t()
   def registered_tool(subagents_ref) do

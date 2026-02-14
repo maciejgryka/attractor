@@ -7,8 +7,8 @@ defmodule Attractor.LLM.Client do
 
   use GenServer
 
-  alias Attractor.LLM.{Request, Middleware}
   alias Attractor.LLM.Error.ConfigurationError
+  alias Attractor.LLM.{Middleware, Request}
 
   @type provider_entry :: {module(), map()}
   @type state :: %{

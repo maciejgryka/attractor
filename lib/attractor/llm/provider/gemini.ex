@@ -9,17 +9,17 @@ defmodule Attractor.LLM.Provider.Gemini do
   @behaviour Attractor.LLM.Provider
 
   alias Attractor.LLM.{
-    Request,
-    Response,
-    Message,
     ContentPart,
     FinishReason,
-    Usage,
-    StreamEvent
+    Message,
+    Request,
+    Response,
+    StreamEvent,
+    Usage
   }
 
-  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
   alias Attractor.LLM.Error.Classifier
+  alias Attractor.LLM.Provider.Util.{HTTP, SSE}
 
   @default_base_url "https://generativelanguage.googleapis.com"
 
@@ -117,7 +117,7 @@ defmodule Attractor.LLM.Provider.Gemini do
       end)
       |> Enum.join("\n\n")
 
-    system_instruction = if system_text != "", do: system_text, else: nil
+    system_instruction = if system_text != "", do: system_text
 
     contents =
       other_msgs
@@ -473,7 +473,7 @@ defmodule Attractor.LLM.Provider.Gemini do
     # Add finish event if this is the last chunk
     finish_events =
       if candidate["finishReason"] do
-        usage = if usage_meta, do: parse_usage(usage_meta), else: nil
+        usage = if usage_meta, do: parse_usage(usage_meta)
         finish_reason = map_finish_reason(candidate["finishReason"], [])
         [%StreamEvent{type: :finish, finish_reason: finish_reason, usage: usage}]
       else

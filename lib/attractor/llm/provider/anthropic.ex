@@ -12,19 +12,19 @@ defmodule Attractor.LLM.Provider.Anthropic do
   @behaviour Attractor.LLM.Provider
 
   alias Attractor.LLM.{
-    Request,
-    Response,
-    Message,
     ContentPart,
     FinishReason,
-    Usage,
+    Message,
+    RateLimitInfo,
+    Request,
+    Response,
     StreamEvent,
-    RateLimitInfo
+    Usage
   }
 
+  alias Attractor.LLM.Error.Classifier
   alias Attractor.LLM.Provider.Anthropic.CacheInjector
   alias Attractor.LLM.Provider.Util.{HTTP, SSE}
-  alias Attractor.LLM.Error.Classifier
 
   @default_base_url "https://api.anthropic.com"
   @api_version "2023-06-01"
@@ -103,10 +103,10 @@ defmodule Attractor.LLM.Provider.Anthropic do
     }
 
     headers =
-      if beta_headers != [] do
-        Map.put(headers, "anthropic-beta", Enum.join(beta_headers, ","))
-      else
+      if beta_headers == [] do
         headers
+      else
+        Map.put(headers, "anthropic-beta", Enum.join(beta_headers, ","))
       end
 
     headers = Map.merge(headers, config[:default_headers] || %{})
@@ -125,7 +125,7 @@ defmodule Attractor.LLM.Provider.Anthropic do
       "max_tokens" => request.max_tokens || 4096
     }
 
-    body = if system_blocks != [], do: Map.put(body, "system", system_blocks), else: body
+    body = if system_blocks == [], do: body, else: Map.put(body, "system", system_blocks)
 
     body =
       if request.temperature, do: Map.put(body, "temperature", request.temperature), else: body
@@ -509,8 +509,6 @@ defmodule Attractor.LLM.Provider.Anthropic do
     usage =
       if json["message"]["usage"] do
         parse_usage(json["message"]["usage"])
-      else
-        nil
       end
 
     [%StreamEvent{type: :stream_start, usage: usage}]
@@ -575,7 +573,7 @@ defmodule Attractor.LLM.Provider.Anthropic do
 
   defp translate_anthropic_event("message_delta", json) do
     delta = json["delta"] || %{}
-    usage = if json["usage"], do: parse_usage(json["usage"]), else: nil
+    usage = if json["usage"], do: parse_usage(json["usage"])
     finish_reason = map_finish_reason(delta["stop_reason"])
 
     [%StreamEvent{type: :finish, finish_reason: finish_reason, usage: usage}]

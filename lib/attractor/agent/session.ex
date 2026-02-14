@@ -8,9 +8,9 @@ defmodule Attractor.Agent.Session do
 
   use GenServer
 
-  alias Attractor.Agent.Session.{State, Config, Steering, Loop}
-  alias Attractor.Agent.Turn.UserTurn
   alias Attractor.Agent.EventEmitter
+  alias Attractor.Agent.Session.{Config, Loop, State, Steering}
+  alias Attractor.Agent.Turn.UserTurn
 
   # --- Public API ---
 

@@ -1,7 +1,7 @@
 defmodule Attractor.Agent.ProfileTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.Agent.Profile.{Anthropic, OpenAI, Gemini}
+  alias Attractor.Agent.Profile.{Anthropic, Gemini, OpenAI}
 
   describe "Anthropic profile" do
     test "has correct tool set" do

@@ -6,7 +6,7 @@ defmodule Attractor.Agent.Profile.Behaviour do
   aligned with a specific LLM provider's native agent tooling.
   """
 
-  alias Attractor.Agent.Tool.{Registry, Definition}
+  alias Attractor.Agent.Tool.{Definition, Registry}
 
   @type t :: %{
           __struct__: atom(),

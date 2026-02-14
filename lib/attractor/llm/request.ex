@@ -3,7 +3,7 @@ defmodule Attractor.LLM.Request do
   The single input type for both `complete/2` and `stream/2`.
   """
 
-  alias Attractor.LLM.{Message, ToolChoice, ResponseFormat}
+  alias Attractor.LLM.{Message, ResponseFormat, ToolChoice}
 
   @type t :: %__MODULE__{
           model: String.t(),

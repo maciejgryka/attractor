@@ -2,7 +2,7 @@ defmodule Attractor.Agent.Tool.SharedToolsTest do
   use ExUnit.Case, async: true
 
   alias Attractor.Agent.ExecutionEnv.Local
-  alias Attractor.Agent.Tool.Shared.{ReadFile, WriteFile, EditFile, Shell, Glob}
+  alias Attractor.Agent.Tool.Shared.{EditFile, Glob, ReadFile, Shell, WriteFile}
 
   setup do
     tmp_dir = Path.join(System.tmp_dir!(), "attractor_tools_test_#{:rand.uniform(100_000)}")

@@ -4,11 +4,11 @@ defmodule Attractor.LLM.StreamAccumulator do
   """
 
   alias Attractor.LLM.{
-    StreamEvent,
-    Response,
-    Message,
     ContentPart,
     FinishReason,
+    Message,
+    Response,
+    StreamEvent,
     Usage
   }
 
@@ -124,10 +124,10 @@ defmodule Attractor.LLM.StreamAccumulator do
 
   defp build_content_parts(acc) do
     thinking_parts =
-      if acc.reasoning_text != "" do
-        [ContentPart.thinking(acc.reasoning_text)]
-      else
+      if acc.reasoning_text == "" do
         []
+      else
+        [ContentPart.thinking(acc.reasoning_text)]
       end
 
     text_parts =

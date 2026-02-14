@@ -20,7 +20,7 @@ defmodule Attractor.Pipeline.Handler.HumanHandler do
     else
       choices =
         Enum.map(edges, fn edge ->
-          label = if edge.label != "", do: edge.label, else: edge.to
+          label = if edge.label == "", do: edge.to, else: edge.label
           key = parse_accelerator_key(label)
           %{key: key, label: label, to: edge.to}
         end)
@@ -31,7 +31,7 @@ defmodule Attractor.Pipeline.Handler.HumanHandler do
         end)
 
       question = %Question{
-        text: if(node.label != "", do: node.label, else: "Select an option:"),
+        text: if(node.label == "", do: "Select an option:", else: node.label),
         type: :multiple_choice,
         options: options,
         stage: node.id,

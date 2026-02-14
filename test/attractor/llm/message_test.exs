@@ -1,7 +1,7 @@
 defmodule Attractor.LLM.MessageTest do
   use ExUnit.Case, async: true
 
-  alias Attractor.LLM.{Message, ContentPart}
+  alias Attractor.LLM.{ContentPart, Message}
 
   describe "convenience constructors" do
     test "system/1 creates a system message" do
