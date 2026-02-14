@@ -1,0 +1,19 @@
+digraph simple_pipeline {
+  goal = "Demonstrate a basic Attractor pipeline"
+
+  start [shape=Mdiamond label="Start"]
+  plan [shape=box label="Plan" prompt="Analyze the codebase and create an implementation plan."]
+  implement [shape=box label="Implement" prompt="Implement the changes according to the plan."]
+  test [shape=box label="Test" prompt="Run the test suite and verify all tests pass."]
+  check [shape=diamond label="Tests Pass?"]
+  fix [shape=box label="Fix" prompt="Fix the failing tests based on the error output."]
+  done [shape=Msquare label="Done"]
+
+  start -> plan
+  plan -> implement
+  implement -> test
+  test -> check
+  check -> done [label="pass" condition="outcome=success"]
+  check -> fix [label="fail" condition="outcome=fail"]
+  fix -> test
+}

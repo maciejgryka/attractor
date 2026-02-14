@@ -11,7 +11,8 @@ defmodule Attractor.Pipeline.Config do
           backend_opts: keyword(),
           transforms: [module()],
           extra_rules: [module()],
-          handler_overrides: %{String.t() => module()}
+          handler_overrides: %{String.t() => module()},
+          initial_context: %{String.t() => term()}
         }
 
   defstruct logs_root: "",
@@ -21,5 +22,6 @@ defmodule Attractor.Pipeline.Config do
             backend_opts: [],
             transforms: [],
             extra_rules: [],
-            handler_overrides: %{}
+            handler_overrides: %{},
+            initial_context: %{}
 end

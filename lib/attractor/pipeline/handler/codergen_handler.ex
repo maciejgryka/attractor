@@ -26,7 +26,15 @@ defmodule Attractor.Pipeline.Handler.CodergenHandler do
     File.write(Path.join(stage_dir, "prompt.md"), prompt)
 
     # 3. Call backend
-    backend = Context.get(context, "internal.backend")
+    # Default to AgentBackend if an LLM client is available, otherwise simulate
+    backend =
+      Context.get(context, "internal.backend") ||
+        if Context.get(context, "__llm_client__") do
+          Attractor.Pipeline.Handler.CodergenBackend.AgentBackend
+        end
+
+    # Pass logs_root through context so the backend can write logs
+    context = Context.set(context, "__logs_root__", logs_root)
 
     {response_text, outcome} =
       if backend do

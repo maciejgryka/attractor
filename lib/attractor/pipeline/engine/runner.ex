@@ -97,6 +97,7 @@ defmodule Attractor.Pipeline.Engine.Runner do
     context =
       Context.new()
       |> mirror_graph_attributes(graph)
+      |> Context.apply_updates(Map.get(config, :initial_context, %{}))
 
     # Set internal references
     context =

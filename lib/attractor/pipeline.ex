@@ -104,7 +104,8 @@ defmodule Attractor.Pipeline do
       backend: Keyword.get(opts, :backend),
       transforms: Keyword.get(opts, :transforms, []),
       extra_rules: Keyword.get(opts, :extra_rules, []),
-      handler_overrides: Keyword.get(opts, :handler_overrides, %{})
+      handler_overrides: Keyword.get(opts, :handler_overrides, %{}),
+      initial_context: Keyword.get(opts, :initial_context, %{})
     }
   end
 end
